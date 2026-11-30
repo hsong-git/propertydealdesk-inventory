@@ -787,11 +787,15 @@ body:has(.property-whatsapp-dock) .recent-viewing-pill { bottom: calc(88px + env
 .viewing-request input, .viewing-request textarea { border-radius: var(--radius-small); }
 .property-map-embed { display: block; width: 100%; height: 280px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-primary-soft); }
 .mortgage-breakdown { margin-top: 18px; padding: 18px; border-radius: var(--radius-medium); background: var(--color-primary-soft); }
-.estimate-copy-actions { display: grid; gap: 10px; margin-top: 18px; min-width: 0; }
-.estimate-copy-actions .button { justify-self: start; max-width: 100%; }
-.estimate-copy-actions [role="status"] { font-size: 12px; }
+.estimate-copy-actions { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 8px 12px; margin-bottom: 14px; min-width: 0; }
+.estimate-copy-actions .mortgage-monthly { margin: 0; min-width: 0; }
+.estimate-copy-actions .mortgage-monthly strong { overflow-wrap: anywhere; }
+.estimate-copy-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(17,124,91,.2); border-radius: var(--radius-small); color: var(--color-primary); background: rgba(17,124,91,.06); }
+.estimate-copy-icon:hover { background: rgba(17,124,91,.13); }
+.estimate-copy-icon:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.estimate-copy-actions [role="status"] { grid-column: 1 / -1; font-size: 12px; }
 .estimate-copy-actions [role="status"]:empty { display: none; }
-.estimate-copy-actions textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.estimate-copy-actions textarea { grid-column: 1 / -1; width: 100%; min-width: 0; box-sizing: border-box; }
 .mortgage-monthly { display: grid; gap: 5px; margin: 0 0 14px; }
 .mortgage-monthly span { color: var(--color-text-muted); font-size: 12px; }
 .mortgage-monthly strong { font-size: 25px; color: var(--color-primary); }

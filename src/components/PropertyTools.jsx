@@ -8,12 +8,12 @@ import { trackEvent } from "../utils/analytics.js";
 import { useInquiryLanguage } from "./InquiryLanguage";
 import { estimateShareText, MORTGAGE_NOTE, RENTAL_NOTE } from "../utils/estimateShare.js";
 
-function CopyEstimateButton({ text }) {
+function CopyEstimateButton({ text, label, value }) {
   const { t } = useInquiryLanguage();
   const [copiedText, setCopiedText] = useState("");
   const [failedText, setFailedText] = useState("");
-  const copied = copiedText === text;
-  const failed = failedText === text;
+  const copied = Boolean(text) && copiedText === text;
+  const failed = Boolean(text) && failedText === text;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -23,7 +23,8 @@ function CopyEstimateButton({ text }) {
     }
   };
   return <div className="estimate-copy-actions">
-    <button type="button" className="button primary" onClick={copy}>{copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}{t(copied ? "Copied" : "Copy estimate")}</button>
+    <p className="mortgage-monthly"><span>{t(label)}</span><strong>{value}</strong></p>
+    {text ? <button type="button" className="estimate-copy-icon" aria-label={t(copied ? "Copied" : "Copy estimate")} title={t(copied ? "Copied" : "Copy estimate")} onClick={copy}>{copied ? <Check size={19} aria-hidden="true" /> : <Copy size={19} aria-hidden="true" />}</button> : null}
     <span role="status" className="text-muted">{copied ? t("Estimate copied. Paste it into WhatsApp.") : failed ? t("Unable to copy automatically. Select and copy the text below.") : ""}</span>
     {failed ? <textarea readOnly rows={8} aria-label={t("Copy estimate")} value={text} onFocus={event => event.target.select()} /> : null}
   </div>;
@@ -82,7 +83,7 @@ export function MortgageEstimate({ price, listing }) {
     <div className="mortgage-fields">
     {[["Property price (RM)", amount, setAmount, 1, 1e9, "1"], ["Loan margin (%)", margin, setMargin, 0, 100, "1"], ["Annual interest rate (%)", rate, setRate, 0, 20, "0.01"], ["Loan tenure (years)", years, setYears, 1, 40, "1"]].map(([label, value, set, min, max, step]) => <label key={label}>{t(label)}<input type="number" inputMode="decimal" min={min} max={max} step={step} value={value} onChange={e => set(e.target.value)} /></label>)}</div>
     {estimate && costs ? <div className="mortgage-breakdown" aria-live="polite">
-      <p className="mortgage-monthly"><span>{t("Monthly instalment")}</span><strong>{money(estimate.monthly)} {t("/ month")}</strong></p>
+      <CopyEstimateButton label="Monthly instalment" value={`${money(estimate.monthly)} ${t("/ month")}`} text={listing ? estimateShareText({ listing, kind: "WTS", amount, margin, rate, years, t, money, origin: postingFootnoteOrigin() }) : ""} />
       <dl className="mortgage-financing"><div><dt>{t("Loan amount")}</dt><dd>{money(estimate.principal)}</dd></div></dl>
       <section className="mortgage-cash-group" aria-labelledby="mortgage-cash-heading"><h3 id="mortgage-cash-heading">{t("Upfront cash breakdown")}</h3><dl>
         {[["Down payment", estimate.downPayment], ["Stamp duty (transfer)", costs.transferDuty], ["Stamp duty (loan, 0.5%)", costs.loanDuty], ["Legal fee SPA (est.)", costs.spaLegal], ["Legal fee loan (est.)", costs.loanLegal]].map(([label,value]) => <div key={label}><dt>{t(label)}</dt><dd>{value == null ? t("Ask a solicitor") : money(value)}</dd></div>)}
@@ -92,7 +93,6 @@ export function MortgageEstimate({ price, listing }) {
       {showDsrInfo ? <p id="mortgage-dsr-help" className="dsr-help">{t("DSR (Debt Service Ratio) is the share of monthly income used for debt repayments. This estimate divides the mortgage payment by 60%, assuming no other debts. Banks also consider your other commitments; this is not a salary requirement or loan approval.")}</p> : null}
     </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
     <p className="text-muted estimate-description">{t(MORTGAGE_NOTE)}</p>
-    {estimate && costs && listing ? <CopyEstimateButton text={estimateShareText({ listing, kind: "WTS", amount, margin, rate, years, t, money, origin: postingFootnoteOrigin() })} /> : null}
   </section>;
 }
 
@@ -107,7 +107,7 @@ export function RentalMoveInEstimate({ price, listing }) {
       <label>{t("Monthly rent (RM)")}<input type="number" min="1" max="10000000" step="0.01" inputMode="decimal" value={rent} onChange={e => setRent(e.target.value)} /></label>
       <label>{t("Tenancy term")}<select value={months} onChange={e => setMonths(e.target.value)}>{[12,24,36].map(value => <option key={value} value={value}>{t("{months} months", {months:value})}</option>)}</select></label>
     </div>
-    {estimate ? <div className="mortgage-breakdown" aria-live="polite"><p className="mortgage-monthly"><span>{t("Estimated move-in cash")}</span><strong>{estimate.upfront == null ? t("Legal fee quote needed") : money(estimate.upfront)}</strong></p>
+    {estimate ? <div className="mortgage-breakdown" aria-live="polite"><CopyEstimateButton label="Estimated move-in cash" value={estimate.upfront == null ? t("Legal fee quote needed") : money(estimate.upfront)} text={listing ? estimateShareText({ listing, kind: "WTL", amount: rent, months, t, money, origin: postingFootnoteOrigin() }) : ""} />
       <section className="rental-cost-group"><h3>{t("Deposits & advance rental")}</h3><dl>
         {[["Rental deposit (2 months)",estimate.rentalDeposit,true],["Utility deposit (1 month)",estimate.utilityDeposit,true],["Advance rental (1 month)",estimate.advance,false]].map(([label,value,refundable]) => <div key={label}><dt>{t(label)}{refundable ? <small className="refundable-label">{t("Refundable")}</small> : null}</dt><dd>{money(value)}</dd></div>)}
         <div className="mortgage-upfront"><dt>{t("Deposits & advance subtotal")}</dt><dd>{money(estimate.rentalSubtotal)}</dd></div>
@@ -119,6 +119,5 @@ export function RentalMoveInEstimate({ price, listing }) {
     </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
     <p className="text-muted estimate-description rental-booking-note">{t(RENTAL_NOTE)}</p>
     <div className="mortgage-sources"><a href="https://www.easylaw.com.my/app/calculator/tenancy_output" target="_blank" rel="noopener noreferrer">{t("Reference: EasyLaw tenancy calculator")}</a></div>
-    {estimate && listing ? <CopyEstimateButton text={estimateShareText({ listing, kind: "WTL", amount: rent, months, t, money, origin: postingFootnoteOrigin() })} /> : null}
   </section>;
 }

@@ -40,11 +40,11 @@ test("rental clipboard text groups refundable deposits, fees, terms and quote li
 
 const listing = { code: "WTL1", publicId: "public-1", slug: "home-1", title: "Example home", location: "Klang", price: 1500, intent: "WTL", alternateIntent: "WTS" };
 test("dual offers resolve sale and rental prices independently of primary intent", () => {
-  const expected = [{intent:"WTS",price:458000},{intent:"WTL",price:1500}];
+  const expected = [{intent:"WTL",price:1500},{intent:"WTS",price:458000}];
   assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:1500}),expected);
   assert.deepEqual(listingOffers({intent:"WTL",price:1500,alternateIntent:"WTS",alternatePrice:458000}),expected);
   assert.deepEqual(listingOffers({intent:"WTL",price:1500}),[{intent:"WTL",price:1500}]);
-  assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:null}),[{intent:"WTS",price:458000},{intent:"WTL",price:null}]);
+  assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:null}),[{intent:"WTL",price:null},{intent:"WTS",price:458000}]);
   assert.deepEqual(listingOffers(null),[]);
 });
 test("dual detail pages share controlled estimate tabs and equally styled offer controls", () => {

@@ -75,10 +75,10 @@ export const intentLabels = {
   WTL: "Want to Let",
 };
 
-// Keep sale/rental ordering and prices independent of the offer used to open a page.
+// Rental first for both price panels and estimate tabs, regardless of entry intent.
 export function listingOffers(listing) {
   if (!listing) return [];
-  return ["WTS", "WTL"].flatMap(intent => {
+  return ["WTL", "WTS"].flatMap(intent => {
     if (listing.intent === intent) return [{ intent, price: listing.price }];
     if (listing.alternateIntent === intent) return [{ intent, price: listing.alternatePrice }];
     return [];

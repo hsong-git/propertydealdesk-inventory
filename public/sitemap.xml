@@ -41,12 +41,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.myeviv.com/property/wtl0009-4r2b-newly-refurbished-1-storey-terrace-house-taman-sentosa-next-to-nsk-taman-sri-sentosa-perdana-klang</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.myeviv.com/property/wtl0010-3rd-floor-office-lot-sublet-bukit-tinggi-klang-near-ambank-bukit-tinggi-botanic-bayu-perdana</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -547,6 +541,12 @@
   <url>
     <loc>https://www.myeviv.com/property/wtsl0005-3r3b-fully-furnished-endlot-unit-dynasty-condo-klang-dynasty-condo-klang</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.myeviv.com/property/wtsl0009-4r2b-newly-refurbished-1-storey-terrace-house-taman-sentosa-next-to-nsk-taman-sri-sentosa-perdana-klang</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

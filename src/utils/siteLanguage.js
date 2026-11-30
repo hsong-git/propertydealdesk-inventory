@@ -3,6 +3,21 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Loan Details Assumption": ["Andaian Butiran Pinjaman", "贷款详情假设"],
+  "Estimate income": ["Anggaran pendapatan", "估算收入"],
+  "Disclaimer of the above calculation": ["Penafian pengiraan di atas", "以上计算的免责声明"],
+  "Estimates only": ["Anggaran sahaja", "仅供估算"],
+  "Exemptions may apply": ["Pengecualian mungkin terpakai", "可能适用豁免"],
+  "Final rates and financing are subject to bank approval": ["Kadar akhir dan pembiayaan tertakluk kepada kelulusan bank", "最终利率与融资以银行批准为准"],
+  "Monthly rent": ["Sewa bulanan", "月租"],
+  "2 mths Rental deposit": ["Deposit sewa 2 bulan", "2个月租金押金"],
+  "1 mth Utility deposit": ["Deposit utiliti 1 bulan", "1个月水电押金"],
+  "1 mth Advance rental": ["Sewa pendahuluan 1 bulan", "1个月预付租金"],
+  "TA/legal fee": ["Fi TA/guaman", "租约/律师费"],
+  "Total First Payment": ["Jumlah Bayaran Pertama", "首次付款总额"],
+  "Booking Payment": ["Bayaran Tempahan", "预订付款"],
+  "Booking: 1 month’s rent + 8% SST": ["Tempahan: sewa 1 bulan + SST 8%", "预订：1个月租金加8% SST"],
+  "Balance due at TA signing and handover.": ["Baki dibayar semasa tandatangan TA dan serahan kunci.", "余额于签署租约和交房时支付。"],
   "Property estimates": ["Anggaran hartanah", "房产费用估算"],
   "Booking: 1 month’s rent + 8% SST. Balance due at TA signing and handover.": ["Tempahan: sewa 1 bulan + SST 8%. Baki dibayar semasa tandatangan TA dan serahan kunci.", "预订：1个月租金加8% SST。余额于签署租约和交房时支付。"],
   "Income estimate assumes no other debts; not a loan approval.": ["Anggaran pendapatan mengandaikan tiada hutang lain; bukan kelulusan pinjaman.", "收入估算假设无其他债务，并非贷款批准。"],

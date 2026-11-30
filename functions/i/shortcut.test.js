@@ -79,3 +79,43 @@ test("advertises GET and HEAD for unsupported methods", async () => {
   assert.equal(response.status, 405);
   assert.equal(response.headers.get("allow"), "GET, HEAD");
 });
+
+test("redirects former listing codes on both public hosts and preserves source tracking", async () => {
+  const assets = {
+    fetch: () => Response.json({ listings: [{ code: "WTSL0009", legacy_codes: ["WTL0009"] }] }),
+  };
+  for (const host of ["property.myeviv.com", "www.myeviv.com"]) {
+    for (const method of ["GET", "HEAD"]) {
+      const response = await onRequest({
+        env: { ASSETS: assets },
+        params: { code: "WTL0009" },
+        request: new Request(`https://${host}/i/WTL0009?src=c1`, { method }),
+      });
+      assert.equal(response.status, 302);
+      assert.equal(response.headers.get("location"), `https://${host}/i/WTSL0009?src=c1`);
+      assert.equal(await response.text(), "");
+    }
+  }
+});
+
+test("gives an existing listing code precedence over a former code", async () => {
+  const assets = {
+    fetch(request) {
+      if (new URL(request.url).pathname === "/data/inventory.json") {
+        return Response.json({ listings: [
+          { code: "WTSL0009", legacy_codes: ["WTL0009"] },
+          { code: "WTL0009" },
+        ] });
+      }
+      assert.equal(new URL(request.url).pathname, "/i/WTL0009/index.html");
+      return new Response("Current listing");
+    },
+  };
+  const response = await onRequestGet({
+    env: { ASSETS: assets },
+    params: { code: "WTL0009" },
+    request: new Request("https://property.myeviv.com/i/WTL0009"),
+  });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "Current listing");
+});

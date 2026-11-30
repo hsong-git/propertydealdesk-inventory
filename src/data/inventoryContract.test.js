@@ -34,6 +34,17 @@ const stableListing = {
   photos: ["/inventory/WTS1004/cover.webp", "/inventory/WTS1004/living.webp"],
 };
 
+test("former listing codes are accepted for redirects and excluded from catalogue cards", () => {
+  const schema = JSON.parse(fs.readFileSync(new URL("../../public/data/inventory.schema.json", import.meta.url), "utf8"));
+  const ajv = new Ajv2020();
+  addFormats(ajv);
+  const validate = ajv.compile(schema);
+  const feed = productionFeed([{ ...stableListing, legacy_codes: ["WTL0009"] }]);
+  assert.equal(validate(feed), true, JSON.stringify(validate.errors));
+  assert.deepEqual(normalizeInventoryFeed(feed).allItems.map((item) => item.code), ["WTS1004"]);
+  assert.equal(validate(productionFeed([{ ...stableListing, legacy_codes: ["../private"] }])), false);
+});
+
 test("publication schema accepts explicit tenant eligibility without relaxing private-field protection", () => {
   const schema = JSON.parse(fs.readFileSync(new URL("../../public/data/inventory.schema.json", import.meta.url), "utf8"));
   const ajv = new Ajv2020({ allErrors: true, strict: true });

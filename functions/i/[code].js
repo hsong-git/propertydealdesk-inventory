@@ -171,6 +171,15 @@ export async function onRequestGet({ env, params, request }) {
     if (listing) {
       const page = await env.ASSETS.fetch(new Request(new URL(`/i/${encodeURIComponent(listing.code)}/index.html`, request.url)));
       if (page.ok) return withNoStore(page);
+    } else {
+      const matches = inventory?.listings?.filter((item) =>
+        Array.isArray(item.legacy_codes) && item.legacy_codes.includes(code)
+      );
+      if (matches?.length === 1) {
+        const location = new URL(request.url);
+        location.pathname = `/i/${encodeURIComponent(matches[0].code)}`;
+        return new Response(null, { status: 302, headers: { ...noStoreHeaders(), location: location.href } });
+      }
     }
   } catch {
     // Fall through to the unavailable page; deleted short links must fail soft.

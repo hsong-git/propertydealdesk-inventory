@@ -84,6 +84,7 @@
           "description": "Optional opaque public identity; never a local database primary key."
         },
         "code": { "type": "string", "pattern": "^(WTS|WTL)[A-Za-z0-9-]+$" },
+        "legacy_codes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^(WTSL|WTS|WTL)[0-9]+$" } },
         "intent": { "type": "string", "enum": ["WTS", "WTL"] },
         "visibility": { "enum": ["listed", "unlisted"] },
         "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },

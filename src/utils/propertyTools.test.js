@@ -47,11 +47,19 @@ test("dual offers resolve sale and rental prices independently of primary intent
   assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:null}),[{intent:"WTS",price:458000},{intent:"WTL",price:null}]);
   assert.deepEqual(listingOffers(null),[]);
 });
-test("dual detail pages render both estimates and equally styled offer controls", () => {
+test("dual detail pages share controlled estimate tabs and equally styled offer controls", () => {
   const source = readFileSync(new URL("../pages/PropertyPage.jsx",import.meta.url),"utf8");
-  assert.match(source,/offers.filter\(offer => Number.isFinite\(offer.price\) && offer.price > 0\).map/);
-  assert.match(source,/MortgageEstimate key=\{`\$\{listing.code\}-WTS-\$\{offer.price\}`\} price=\{offer.price\}/);
-  assert.match(source,/RentalMoveInEstimate key=\{`\$\{listing.code\}-WTL-\$\{offer.price\}`\} price=\{offer.price\}/);
+  const tools = readFileSync(new URL("../components/PropertyTools.jsx",import.meta.url),"utf8");
+  assert.match(source, /selectedIntent=\{displayIntent\} onIntentChange=\{selectOffer\}/);
+  assert.match(source, /onClick=\{\(\) => selectOffer\(offer.intent\)\}/);
+  assert.match(tools,/offers.filter\(offer => Number.isFinite\(offer.price\) && offer.price > 0\)/);
+  assert.match(tools,/MortgageEstimate key=\{`\$\{listing.code\}-WTS-\$\{offer.price\}`\} price=\{offer.price\}/);
+  assert.match(tools,/RentalMoveInEstimate key=\{`\$\{listing.code\}-WTL-\$\{offer.price\}`\} price=\{offer.price\}/);
+  assert.match(tools,/role="tablist"/);
+  assert.match(tools,/onClick=\{\(\) => onIntentChange\(offer.intent\)\}/);
+  assert.match(tools,/hidden=\{active !== offer.intent\}/);
+  assert.match(tools,/if \(available.length === 1\) return calculator/);
+  for (const key of ["ArrowRight", "ArrowLeft", "Home", "End"]) assert.ok(tools.includes(`event.key === "${key}"`));
   assert.match(source,/className="detail-offer" aria-pressed=\{displayIntent === offer.intent\}/);
   assert.doesNotMatch(source,/Also available to|detail-price-rental|detail-price-sale/);
 });

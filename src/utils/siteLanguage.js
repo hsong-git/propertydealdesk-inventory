@@ -3,6 +3,7 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Property estimates": ["Anggaran hartanah", "房产费用估算"],
   "Booking: 1 month’s rent + 8% SST. Balance due at TA signing and handover.": ["Tempahan: sewa 1 bulan + SST 8%. Baki dibayar semasa tandatangan TA dan serahan kunci.", "预订：1个月租金加8% SST。余额于签署租约和交房时支付。"],
   "Income estimate assumes no other debts; not a loan approval.": ["Anggaran pendapatan mengandaikan tiada hutang lain; bukan kelulusan pinjaman.", "收入估算假设无其他债务，并非贷款批准。"],
   "Estimates only. Exemptions may apply; final rates and financing are subject to bank approval.": ["Anggaran sahaja. Pengecualian mungkin terpakai; kadar akhir dan pembiayaan tertakluk kepada kelulusan bank.", "仅供估算，可能适用豁免；最终利率与融资以银行批准为准。"],

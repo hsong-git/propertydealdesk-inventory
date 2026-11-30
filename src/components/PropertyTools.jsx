@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CalendarDays, Copy, Check, Info, MapPin, MessageCircle } from "lucide-react";
 import { agentProfile } from "../config/agentProfile.js";
 import { openWhatsApp } from "../utils/whatsapp.js";
@@ -7,6 +7,33 @@ import { areaMapLinks, mortgageEstimate, purchaseCosts, rentalMoveInEstimate, ma
 import { trackEvent } from "../utils/analytics.js";
 import { useInquiryLanguage } from "./InquiryLanguage";
 import { estimateShareText, MORTGAGE_NOTE, RENTAL_NOTE } from "../utils/estimateShare.js";
+
+export function PropertyEstimates({ listing, offers, selectedIntent, onIntentChange }) {
+  const { t } = useInquiryLanguage();
+  const id = useId();
+  const available = offers.filter(offer => Number.isFinite(offer.price) && offer.price > 0);
+  const active = available.some(offer => offer.intent === selectedIntent) ? selectedIntent : available[0]?.intent;
+  if (!available.length) return null;
+  const calculator = offer => offer.intent === "WTS"
+    ? <MortgageEstimate key={`${listing.code}-WTS-${offer.price}`} price={offer.price} listing={listing} />
+    : <RentalMoveInEstimate key={`${listing.code}-WTL-${offer.price}`} price={offer.price} listing={listing} />;
+  if (available.length === 1) return calculator(available[0]);
+  const changeByKey = (event, index) => {
+    let next;
+    if (event.key === "ArrowRight") next = (index + 1) % available.length;
+    if (event.key === "ArrowLeft") next = (index - 1 + available.length) % available.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = available.length - 1;
+    if (next == null) return;
+    event.preventDefault();
+    onIntentChange(available[next].intent);
+    document.getElementById(`${id}-tab-${available[next].intent}`)?.focus();
+  };
+  return <section className="detail-section property-estimates" aria-label={t("Property estimates")}>
+    <div className="estimate-tabs" role="tablist" aria-label={t("Property estimates")}>{available.map((offer, index) => <button key={offer.intent} id={`${id}-tab-${offer.intent}`} type="button" role="tab" aria-selected={active === offer.intent} aria-controls={`${id}-panel-${offer.intent}`} tabIndex={active === offer.intent ? 0 : -1} onClick={() => onIntentChange(offer.intent)} onKeyDown={event => changeByKey(event, index)}>{t(offer.intent === "WTS" ? "Mortgage estimate" : "Rental move-in estimate")}</button>)}</div>
+    {available.map(offer => <div key={offer.intent} id={`${id}-panel-${offer.intent}`} className="estimate-tab-panel" role="tabpanel" aria-labelledby={`${id}-tab-${offer.intent}`} hidden={active !== offer.intent} tabIndex={0}>{calculator(offer)}</div>)}
+  </section>;
+}
 
 function CopyEstimateButton({ text, label, value }) {
   const { t } = useInquiryLanguage();

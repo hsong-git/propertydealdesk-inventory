@@ -3,6 +3,14 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Property price": ["Harga hartanah", "房产价格"],
+  "Loan margin(%)": ["Margin pinjaman(%)", "贷款成数(%)"],
+  "Interest rate(%)": ["Kadar faedah(%)", "利率(%)"],
+  "Loan tenure(years)": ["Tempoh pinjaman(tahun)", "贷款期限(年)"],
+  "/month": ["/bulan", "/月"],
+  "Income estimate assumes no other debts.": ["Anggaran pendapatan mengandaikan tiada hutang lain.", "收入估算假设无其他债务。"],
+  "Booking: 1 mth’s rent + 8%SST": ["Tempahan: sewa 1 bulan + SST 8%", "预订：1个月租金加8% SST"],
+  "Balance pay at TA signing and handover.": ["Baki dibayar semasa tandatangan TA dan serahan kunci.", "余额于签署租约和交房时支付。"],
   "Loan Details Assumption": ["Andaian Butiran Pinjaman", "贷款详情假设"],
   "Estimate income": ["Anggaran pendapatan", "估算收入"],
   "Disclaimer of the above calculation": ["Penafian pengiraan di atas", "以上计算的免责声明"],

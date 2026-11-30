@@ -10,42 +10,42 @@ import { estimateShareText } from "./estimateShare.js";
 const shareMoney = value => `RM ${value.toFixed(2)}`;
 test("mortgage clipboard text includes current inputs, costs and selected offer URL", () => {
   const text = estimateShareText({ listing, kind:"WTS", amount:330000, margin:90, rate:4, years:35, money:shareMoney, origin:"https://property.myeviv.com" });
-  assert.match(text,/\*Mortgage estimate\*\n\n\*WTL1\* · Example home/);
-  assert.match(text,/Property price \(RM\): \*RM 330000.00\*/);
+  assert.match(text,/\*Mortgage estimate\*\n\n=====================/);
+  assert.match(text,/Property price: \*RM330000.00\*/);
   assert.match(text,/\* Loan amount: RM 297000.00/);
-  assert.match(text,/\*Estimated cash upfront: RM 47922.50\*/);
+  assert.match(text,/\*Estimated cash upfront: RM47922.50\*/);
   assert.match(text,/assumes no other debts/);
   assert.match(text,/https:\/\/property.myeviv.com\/i\/WTL1\?intent=WTS$/);
   const changed = estimateShareText({ listing, kind:"WTS", amount:400000, margin:80, rate:0, years:20, money:shareMoney, origin:"https://www.myeviv.com" });
-  assert.match(changed,/\*Monthly instalment: RM 1333.33 \/ month\*/);
-  assert.match(changed,/\* Down payment: RM 80000.00/);
+  assert.match(changed,/\*Monthly instalment: RM1333.33\/month\*/);
+  assert.match(changed,/\* Down payment: RM80000.00/);
   const money = value => `RM ${new Intl.NumberFormat("en-MY",{maximumFractionDigits:0}).format(value)}`;
   const sample = estimateShareText({listing:{...listing,code:"WTSL0009"},kind:"WTS",amount:458000,margin:90,rate:4,years:35,money,origin:"https://www.myeviv.com"});
   assert.equal(sample,[
-    "*Mortgage estimate*", "", "*WTSL0009* · Example home", "", "=====================",
-    "Property price (RM): *RM 458,000*", "*Monthly instalment: RM 1,825 / month*", "",
-    "*Loan Details Assumption*", "* Loan amount: RM 412,200", "* Loan margin (%): 90%",
-    "* Annual interest rate (%): 4%", "* Loan tenure (years): 35", "",
-    "*Estimated cash upfront: RM 66,903*", "* Down payment: RM 45,800",
-    "* Stamp duty (transfer): RM 8,160", "* Stamp duty (loan, 0.5%): RM 2,065",
-    "* Legal fee SPA (est.): RM 5,725", "* Legal fee loan (est.): RM 5,153", "",
-    "Estimate income : *RM 3,042 / month*", "", "_Income estimate assumes no other debts; not a loan approval._",
-    "=====================", "", "*Disclaimer of the above calculation*", "* _Estimates only_",
-    "* _Exemptions may apply_", "* _Final rates and financing are subject to bank approval_", "",
+    "*Mortgage estimate*", "", "=====================",
+    "Property price: *RM458,000*", "*Monthly instalment: RM1,825/month*", "",
+    "*Loan Details Assumption*", "* Loan amount: RM 412,200", "* Loan margin(%): 90%",
+    "* Interest rate(%): 4%", "* Loan tenure(years): 35", "",
+    "*Estimated cash upfront: RM66,903*", "* Down payment: RM45,800",
+    "* Stamp duty (transfer): RM8,160", "* Stamp duty (loan, 0.5%): RM2,065",
+    "* Legal fee SPA (est.): RM5,725", "* Legal fee loan (est.): RM5,153", "",
+    "Estimate income : *RM3,042 / month*", "", "Income estimate assumes no other debts.",
+    "=====================", "", "*Disclaimer of the above calculation*", "* Estimates only",
+    "* Exemptions may apply", "* Final rates and financing are subject to bank approval", "",
     "https://www.myeviv.com/i/WTSL0009?intent=WTS"
   ].join("\n"));
 });
 test("rental clipboard text matches the requested payment layout and calculates booking SST", () => {
   const args = { listing, kind:"WTL", amount:1500, months:24, money:shareMoney, origin:"https://www.myeviv.com", t:(text,values) => translateSite("en",text,values) };
   const text = estimateShareText(args);
-  assert.match(text,/Tenancy term : \*24 months\*/);
-  assert.match(text,/\* 2 mths Rental deposit : RM3,000/);
-  assert.match(text,/\* 1 mth Utility deposit : RM1,500/);
-  assert.match(text,/\* 1 mth Advance rental : RM1,500\n/);
+  assert.match(text,/Tenancy term: \*24 months\*/);
+  assert.match(text,/- 2 mths Rental deposit: RM3000/);
+  assert.match(text,/- 1 mth Utility deposit: RM1500/);
+  assert.match(text,/- 1 mth Advance rental: RM1500\n/);
   assert.match(text,/- TA stamping: RM226/);
   assert.match(text,/\*TA & legal fees: RM 726\*/);
   assert.match(text,/\*Total First Payment: RM 6,726\*/);
-  assert.match(text,/\* Booking: 1 month’s rent \+ 8% SST : \*RM1620\*/);
+  assert.match(text,/- Booking: 1 mth’s rent \+ 8%SST: \*RM1620\*/);
   assert.doesNotMatch(text,/subtotal|\n\n\n|\*\*/);
   assert.match(text,/https:\/\/www.myeviv.com\/i\/WTL1\?intent=WTL$/);
   assert.match(estimateShareText({...args,amount:10001}),/\*Total First Payment: Quote needed\*/);
@@ -54,17 +54,17 @@ test("rental clipboard text matches the requested payment layout and calculates 
   assert.equal(estimateShareText({...args,listing:null}),"");
   const sample = estimateShareText({...args,months:12});
   assert.equal(sample, [
-    "*Rental move-in estimate*", "", "*WTL1* · Example home", "",
-    "=====================", "Monthly rent : *RM1,500*", "Tenancy term : *12 months*", "",
-    "*Deposits & advance rental: RM 6,000*", "* 2 mths Rental deposit : RM3,000",
-    "* 1 mth Utility deposit : RM1,500", "* 1 mth Advance rental : RM1,500", "",
+    "*Rental move-in estimate*", "",
+    "=====================", "Monthly rent: *RM1500*", "Tenancy term: *12 months*", "",
+    "*Deposits & advance rental: RM6000*", "- 2 mths Rental deposit: RM3000",
+    "- 1 mth Utility deposit: RM1500", "- 1 mth Advance rental: RM1500", "",
     "*TA & legal fees: RM 582*", "- TA stamping: RM82", "- TA/legal fee: RM 500", "",
     "*Total First Payment: RM 6,582*", "=====================", "", "*Booking Payment*",
-    "* Booking: 1 month’s rent + 8% SST : *RM1620*", "* Balance due at TA signing and handover.", "",
+    "- Booking: 1 mth’s rent + 8%SST: *RM1620*", "- Balance pay at TA signing and handover.", "",
     "https://www.myeviv.com/i/WTL1?intent=WTL"
   ].join("\n"));
   const changed = estimateShareText({...args,amount:1800.5});
-  assert.match(changed,/Monthly rent : \*RM1,800.5\*/);
+  assert.match(changed,/Monthly rent: \*RM1800.5\*/);
   assert.match(changed,/\*RM1944.54\*/);
 });
 

@@ -778,6 +778,11 @@ body:has(.property-whatsapp-dock) .recent-viewing-pill { bottom: calc(88px + env
 .viewing-request input, .viewing-request textarea { border-radius: var(--radius-small); }
 .property-map-embed { display: block; width: 100%; height: 280px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-primary-soft); }
 .mortgage-breakdown { margin-top: 18px; padding: 18px; border-radius: var(--radius-medium); background: var(--color-primary-soft); }
+.estimate-copy-actions { display: grid; gap: 10px; margin-top: 18px; min-width: 0; }
+.estimate-copy-actions .button { justify-self: start; max-width: 100%; }
+.estimate-copy-actions [role="status"] { font-size: 12px; }
+.estimate-copy-actions [role="status"]:empty { display: none; }
+.estimate-copy-actions textarea { width: 100%; min-width: 0; box-sizing: border-box; }
 .mortgage-monthly { display: grid; gap: 5px; margin: 0 0 14px; }
 .mortgage-monthly span { color: var(--color-text-muted); font-size: 12px; }
 .mortgage-monthly strong { font-size: 25px; color: var(--color-primary); }

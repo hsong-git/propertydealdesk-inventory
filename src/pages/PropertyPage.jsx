@@ -166,8 +166,8 @@ export function PropertyPage() {
           <section className="detail-section"><h2>{tSite("Property overview")}</h2><p>{tSite(listing.description)}</p><div className="detail-facts">{tSite(detailItems.map(([Icon, label, value]) => <div key={label}><Icon size={19} /><span>{tSite(label)}</span><strong>{tSite(value)}</strong></div>))}</div></section>
           {tSite(listing.features.length ? <section className="detail-section"><h2>{tSite("Property features")}</h2><ul className="check-list">{tSite(listing.features.map((item) => <li key={item}><Check size={17} /> {tSite(item)}</li>))}</ul></section> : null)}
           <PropertyMapLinks listing={listing} />
-          {tSite(displayIntent === "WTS" && Number.isFinite(displayPrice) && displayPrice > 0 ? <MortgageEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} /> : null)}
-          {displayIntent === "WTL" && Number.isFinite(displayPrice) && displayPrice > 0 ? <RentalMoveInEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} /> : null}
+          {tSite(displayIntent === "WTS" && Number.isFinite(displayPrice) && displayPrice > 0 ? <MortgageEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} listing={listing} /> : null)}
+          {displayIntent === "WTL" && Number.isFinite(displayPrice) && displayPrice > 0 ? <RentalMoveInEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} listing={listing} /> : null}
           <section className="detail-section posting-details"><div className="posting-heading"><div><span className="eyebrow">{tSite("Ready to share")}</span><h2>{tSite("Posting details")}</h2></div><button className="button primary" type="button" onClick={onCopyPosting}><Copy size={17} /> {tSite(postingCopied ? "Copied" : "Copy posting")}</button></div><pre>{tSite(postingText(listing, agentProfile))}</pre></section>
           <p className="updated-line"><CalendarDays size={16} /> {tSite(listing.listedAt ? "Listed" : "Recorded")} {tSite(formatDate(listing.listedAt || listing.createdAt))}{tSite(" · Details are subject to confirmation.")}</p>
         </div>

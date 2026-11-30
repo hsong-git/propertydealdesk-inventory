@@ -1,11 +1,33 @@
 import { useState } from "react";
-import { CalendarDays, Info, MapPin, MessageCircle } from "lucide-react";
+import { CalendarDays, Copy, Check, Info, MapPin, MessageCircle } from "lucide-react";
 import { agentProfile } from "../config/agentProfile.js";
 import { openWhatsApp } from "../utils/whatsapp.js";
 import { postingFootnoteOrigin } from "../utils/listing.js";
 import { areaMapLinks, mortgageEstimate, purchaseCosts, rentalMoveInEstimate, malaysiaToday, displayViewingDate, formatViewingDateInput, parseViewingDate, validViewingDate, validViewingTime, viewingMessage } from "../utils/propertyTools.js";
 import { trackEvent } from "../utils/analytics.js";
 import { useInquiryLanguage } from "./InquiryLanguage";
+import { estimateShareText, MORTGAGE_NOTE, RENTAL_NOTE } from "../utils/estimateShare.js";
+
+function CopyEstimateButton({ text }) {
+  const { t } = useInquiryLanguage();
+  const [copiedText, setCopiedText] = useState("");
+  const [failedText, setFailedText] = useState("");
+  const copied = copiedText === text;
+  const failed = failedText === text;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedText(text); setFailedText("");
+    } catch {
+      setCopiedText(""); setFailedText(text);
+    }
+  };
+  return <div className="estimate-copy-actions">
+    <button type="button" className="button primary" onClick={copy}>{copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}{t(copied ? "Copied" : "Copy estimate")}</button>
+    <span role="status" className="text-muted">{copied ? t("Estimate copied. Paste it into WhatsApp.") : failed ? t("Unable to copy automatically. Select and copy the text below.") : ""}</span>
+    {failed ? <textarea readOnly rows={8} aria-label={t("Copy estimate")} value={text} onFocus={event => event.target.select()} /> : null}
+  </div>;
+}
 
 export function ViewingRequest({ listing, intent }) {
   const { t } = useInquiryLanguage();
@@ -48,7 +70,7 @@ export function PropertyMapLinks({ listing }) {
   </section>;
 }
 
-export function MortgageEstimate({ price }) {
+export function MortgageEstimate({ price, listing }) {
   const { t, language } = useInquiryLanguage();
   const [showDsrInfo, setShowDsrInfo] = useState(false);
   const [amount, setAmount] = useState(String(price)); const [margin, setMargin] = useState("90");
@@ -69,11 +91,12 @@ export function MortgageEstimate({ price }) {
       <dl className="mortgage-income"><div><dt>{t("Illustrative income at 60% DSR")}<button type="button" className="dsr-info-button" aria-label={t("About the 60% DSR income estimate")} aria-expanded={showDsrInfo} aria-controls={showDsrInfo ? "mortgage-dsr-help" : undefined} onClick={() => setShowDsrInfo(value => !value)} onKeyDown={event => { if (event.key === "Escape") setShowDsrInfo(false); }}><Info size={16} aria-hidden="true" /></button></dt><dd>{money(costs.illustrativeIncome)} {t("/ month")}</dd></div></dl>
       {showDsrInfo ? <p id="mortgage-dsr-help" className="dsr-help">{t("DSR (Debt Service Ratio) is the share of monthly income used for debt repayments. This estimate divides the mortgage payment by 60%, assuming no other debts. Banks also consider your other commitments; this is not a salary requirement or loan approval.")}</p> : null}
     </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
-    <p className="text-muted estimate-description">{t("For estimation only. Stamp duty follows the standard scale; eligible first-home buyers may receive exemptions. Your bank determines the final loan margin and interest rate.")}</p>
+    <p className="text-muted estimate-description">{t(MORTGAGE_NOTE)}</p>
+    {estimate && costs && listing ? <CopyEstimateButton text={estimateShareText({ listing, kind: "WTS", amount, margin, rate, years, t, money, origin: postingFootnoteOrigin() })} /> : null}
   </section>;
 }
 
-export function RentalMoveInEstimate({ price }) {
+export function RentalMoveInEstimate({ price, listing }) {
   const { t, language } = useInquiryLanguage();
   const [rent, setRent] = useState(String(price));
   const [months, setMonths] = useState("12");
@@ -94,7 +117,8 @@ export function RentalMoveInEstimate({ price }) {
         <div className="mortgage-upfront"><dt>{t("TA & legal fees subtotal")}</dt><dd>{estimate.agreementCosts == null ? t("Quote needed") : money(estimate.agreementCosts)}</dd></div>
       </dl></section>
     </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
-    <p className="text-muted estimate-description rental-booking-note">{t("A booking fee equivalent to 1 month’s rent plus 8% SST is payable to secure the unit. The remaining balance is payable upon signing the Tenancy Agreement (TA) and unit handover.")}</p>
+    <p className="text-muted estimate-description rental-booking-note">{t(RENTAL_NOTE)}</p>
     <div className="mortgage-sources"><a href="https://www.easylaw.com.my/app/calculator/tenancy_output" target="_blank" rel="noopener noreferrer">{t("Reference: EasyLaw tenancy calculator")}</a></div>
+    {estimate && listing ? <CopyEstimateButton text={estimateShareText({ listing, kind: "WTL", amount: rent, months, t, money, origin: postingFootnoteOrigin() })} /> : null}
   </section>;
 }

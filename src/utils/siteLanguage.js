@@ -3,6 +3,10 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Copy estimate": ["Salin anggaran", "复制估算"],
+  "Estimate copied. Paste it into WhatsApp.": ["Anggaran disalin. Tampalkannya dalam WhatsApp.", "估算已复制，可粘贴至WhatsApp。"],
+  "Unable to copy automatically. Select and copy the text below.": ["Tidak dapat menyalin secara automatik. Pilih dan salin teks di bawah.", "无法自动复制，请选择并复制以下文本。"],
+  "Estimates only. Confirm the final amount with HS Ong.": ["Anggaran sahaja. Sahkan jumlah akhir dengan HS Ong.", "仅供估算，请向HS Ong确认最终金额。"],
   "Top 10 Popular Location": ["10 Lokasi Paling Popular", "十大热门地区"],
   "Is this your first enquiry with HS Ong?": ["Adakah ini pertanyaan pertama anda kepada HS Ong?", "这是您第一次向HS Ong咨询吗？"],
   "If yes, share your requirements first. This property's details will be included with your submission.": ["Jika ya, kongsikan keperluan anda dahulu. Butiran hartanah ini akan disertakan dalam penghantaran anda.", "如果是，请先填写您的需求。此房产的资料将随表格一起提交。"],

@@ -224,7 +224,8 @@ test("intent pills are shown in listing headers and never cover catalogue or gal
   assert.doesNotMatch(staticCards, /listing\.adPage \? "" : `<span class="intent/);
   assert.match(card, /property-reference[\s\S]{0,900}<span className=\{`intent/);
   assert.match(related, /property-reference[\s\S]{0,400}<span className=\{`intent/);
-  assert.match(page, /property-reference[\s\S]{0,400}<span className=\{`intent/);
+  const detailReference = page.split('<div className="property-reference">')[1].split('</div>')[0];
+  assert.match(detailReference, /detail-intent-badges[\s\S]*<span key=\{offer.intent\} className=\{`intent/);
   assert.match(staticCards, /property-reference[\s\S]{0,300}<span class="intent/);
   assert.match(css, /\.property-photo \.watermarked-image\.is-ad-page > img \{ width: 100%; height: auto; object-fit: contain; \}/);
 });

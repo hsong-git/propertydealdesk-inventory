@@ -6,7 +6,7 @@ import { FirstTimeEnquiryDialog } from "../components/FirstTimeEnquiryDialog";
 import { propertyEnquiryTarget } from "../utils/propertyEnquiry.js";
 import { agentProfile } from "../config/agentProfile";
 import { useInventory } from "../hooks";
-import { enquiryText, formatDate, formatPrice, intentLabels, postingText, shareListing, tenantEligibilityDescription } from "../utils/listing";
+import { enquiryText, formatDate, formatPrice, intentLabels, listingOffers, postingText, shareListing, tenantEligibilityDescription } from "../utils/listing";
 import { openWhatsApp } from "../utils/whatsapp";
 import { PublicPropertyImage } from "../components/PublicPropertyImage";
 import { ShareSelectedPhotosButton } from "../components/ShareSelectedPhotosButton";
@@ -35,7 +35,7 @@ export function PropertyPage() {
   const [enquiryPromptOpen, setEnquiryPromptOpen] = useState(false);
   const { t: tSite } = useSiteLanguage();
   const { slug } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { items, allItems, locationDictionary, loading, error } = useInventory();
   const listing = allItems.find((item) => item.slug === slug);
   const [activePhoto, setActivePhoto] = useState(0);
@@ -53,8 +53,8 @@ export function PropertyPage() {
   const requestedIntent = searchParams.get("intent")?.toUpperCase();
   const displayIntent = listing && [listing.intent, listing.alternateIntent].includes(requestedIntent) ? requestedIntent : listing?.intent;
   const displayPrice = displayIntent === listing?.alternateIntent ? listing?.alternatePrice : listing?.price;
-  const otherIntent = displayIntent === listing?.alternateIntent ? listing?.intent : listing?.alternateIntent;
-  const otherPrice = displayIntent === listing?.alternateIntent ? listing?.price : listing?.alternatePrice;
+  const offers = listingOffers(listing);
+  const dualOffer = offers.length === 2;
   const seoTitle = listing ? propertySeoTitle(listing) : "Property Details | HS Ong Property Inventory";
   const seoDescription = listing ? propertySeoDescription(listing, formatPrice(displayPrice, displayIntent)) : "Public property details from HS Ong Property Inventory.";
   const seoCanonical = `${SITE_ORIGIN}/property/${slug}`;
@@ -159,15 +159,18 @@ export function PropertyPage() {
             {tSite(activeGallery === "layout" && photoSharingEnabled && galleryPhotos[activePhoto] ? <ShareSelectedPhotosButton key={`${listing.code}-layout-${activePhoto}-${galleryPhotos[activePhoto]}`} listing={listing} layoutIndex={activePhoto} /> : null)}
           </section>
           <section className="detail-title-block">
-            <div className="property-reference"><span className="property-code"><InventoryBadge listing={listing} />{tSite(listing.displayCode || listing.code)}</span><span className={`intent intent-${displayIntent.toLowerCase()}`}>{tSite(displayIntent)}<small>{tSite(intentLabels[displayIntent])}</small></span></div>
-            <h1>{tSite(listing.title)}</h1><p className="property-location"><MapPin size={17} /> {tSite(listing.location)}</p><div className="detail-price-row"><strong className={`detail-price ${displayIntent === "WTL" && otherIntent === "WTS" ? "detail-price-rental" : ""} ${displayIntent === "WTS" ? "detail-price-sale" : ""}`}>{tSite(formatPrice(displayPrice, displayIntent))}</strong>{tSite(listing.cmiAgentName ? <small className="detail-cmi-agent">{tSite("Agent: ")}{tSite(listing.cmiAgentName)}</small> : null)}</div>{tSite(otherIntent && otherPrice != null ? <p className={`detail-alternate-offer ${displayIntent === "WTS" && otherIntent === "WTL" ? "detail-rental-offer" : ""}`}>{tSite("Also available to ")}{tSite(otherIntent === "WTL" ? "rent" : "buy")}{tSite(": ")}<strong>{tSite(formatPrice(otherPrice, otherIntent))}</strong></p> : null)}
+            <div className="property-reference"><span className="property-code"><InventoryBadge listing={listing} />{tSite(listing.displayCode || listing.code)}</span><span className="detail-intent-badges">{(dualOffer ? offers : [{ intent: displayIntent }]).map(offer => <span key={offer.intent} className={`intent intent-${offer.intent.toLowerCase()}`}>{offer.intent}<small>{tSite(intentLabels[offer.intent])}</small></span>)}</span></div>
+            <h1>{tSite(listing.title)}</h1><p className="property-location"><MapPin size={17} /> {tSite(listing.location)}</p>
+            {dualOffer ? <><div className="detail-offer-grid" role="group" aria-label={tSite("Enquiry type")}>{offers.map(offer => <button key={offer.intent} type="button" className="detail-offer" aria-pressed={displayIntent === offer.intent} onClick={() => setSearchParams(current => { const next = new URLSearchParams(current); next.set("intent", offer.intent); return next; }, { replace: true, preventScrollReset: true })}><span>{tSite(offer.intent === "WTS" ? "For sale" : "For rent")}</span><strong>{tSite(formatPrice(offer.price, offer.intent))}</strong></button>)}</div><p className="detail-offer-help">{tSite("Select sale or rental for your enquiry.")}</p></> : <div className="detail-price-row"><strong className="detail-price">{tSite(formatPrice(displayPrice, displayIntent))}</strong></div>}
+            {listing.cmiAgentName ? <small className="detail-cmi-agent">{tSite("Agent: ")}{listing.cmiAgentName}</small> : null}
           </section>
-          {tSite(displayIntent === "WTL" ? <section className="detail-section tenant-eligibility-section" aria-labelledby="tenant-eligibility-heading"><span className="eyebrow">{tSite("Before enquiring")}</span><h2 id="tenant-eligibility-heading">{tSite("Tenant eligibility")}</h2><p>{tSite(tenantEligibilityDescription(listing))}</p></section> : null)}
+          {tSite(offers.some(offer => offer.intent === "WTL") ? <section className="detail-section tenant-eligibility-section" aria-labelledby="tenant-eligibility-heading"><span className="eyebrow">{tSite("For rent")}</span><h2 id="tenant-eligibility-heading">{tSite("Tenant eligibility")}</h2><p>{tSite(tenantEligibilityDescription(listing))}</p></section> : null)}
           <section className="detail-section"><h2>{tSite("Property overview")}</h2><p>{tSite(listing.description)}</p><div className="detail-facts">{tSite(detailItems.map(([Icon, label, value]) => <div key={label}><Icon size={19} /><span>{tSite(label)}</span><strong>{tSite(value)}</strong></div>))}</div></section>
           {tSite(listing.features.length ? <section className="detail-section"><h2>{tSite("Property features")}</h2><ul className="check-list">{tSite(listing.features.map((item) => <li key={item}><Check size={17} /> {tSite(item)}</li>))}</ul></section> : null)}
           <PropertyMapLinks listing={listing} />
-          {tSite(displayIntent === "WTS" && Number.isFinite(displayPrice) && displayPrice > 0 ? <MortgageEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} listing={listing} /> : null)}
-          {displayIntent === "WTL" && Number.isFinite(displayPrice) && displayPrice > 0 ? <RentalMoveInEstimate key={`${listing.code}-${displayPrice}`} price={displayPrice} listing={listing} /> : null}
+          {offers.filter(offer => Number.isFinite(offer.price) && offer.price > 0).map(offer => offer.intent === "WTS"
+            ? <MortgageEstimate key={`${listing.code}-WTS-${offer.price}`} price={offer.price} listing={listing} />
+            : <RentalMoveInEstimate key={`${listing.code}-WTL-${offer.price}`} price={offer.price} listing={listing} />)}
           <section className="detail-section posting-details"><div className="posting-heading"><div><span className="eyebrow">{tSite("Ready to share")}</span><h2>{tSite("Posting details")}</h2></div><button className="button primary" type="button" onClick={onCopyPosting}><Copy size={17} /> {tSite(postingCopied ? "Copied" : "Copy posting")}</button></div><pre>{tSite(postingText(listing, agentProfile))}</pre></section>
           <p className="updated-line"><CalendarDays size={16} /> {tSite(listing.listedAt ? "Listed" : "Recorded")} {tSite(formatDate(listing.listedAt || listing.createdAt))}{tSite(" · Details are subject to confirmation.")}</p>
         </div>

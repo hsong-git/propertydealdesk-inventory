@@ -3,6 +3,11 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Booking: 1 month’s rent + 8% SST. Balance due at TA signing and handover.": ["Tempahan: sewa 1 bulan + SST 8%. Baki dibayar semasa tandatangan TA dan serahan kunci.", "预订：1个月租金加8% SST。余额于签署租约和交房时支付。"],
+  "Income estimate assumes no other debts; not a loan approval.": ["Anggaran pendapatan mengandaikan tiada hutang lain; bukan kelulusan pinjaman.", "收入估算假设无其他债务，并非贷款批准。"],
+  "Estimates only. Exemptions may apply; final rates and financing are subject to bank approval.": ["Anggaran sahaja. Pengecualian mungkin terpakai; kadar akhir dan pembiayaan tertakluk kepada kelulusan bank.", "仅供估算，可能适用豁免；最终利率与融资以银行批准为准。"],
+  "Enquiry type": ["Jenis pertanyaan", "咨询类型"],
+  "Select sale or rental for your enquiry.": ["Pilih jualan atau sewaan untuk pertanyaan anda.", "请选择购买或租赁以进行咨询。"],
   "Copy estimate": ["Salin anggaran", "复制估算"],
   "Estimate copied. Paste it into WhatsApp.": ["Anggaran disalin. Tampalkannya dalam WhatsApp.", "估算已复制，可粘贴至WhatsApp。"],
   "Unable to copy automatically. Select and copy the text below.": ["Tidak dapat menyalin secara automatik. Pilih dan salin teks di bawah.", "无法自动复制，请选择并复制以下文本。"],

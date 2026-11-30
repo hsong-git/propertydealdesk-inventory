@@ -4,39 +4,57 @@ import { mortgageEstimate, purchaseCosts, rentalMoveInEstimate, areaMapLinks, fo
 import { readFileSync } from "node:fs";
 import { normalizeShortlist, resolveShortlist, shortlistMessage } from "./shortlist.js";
 import { translateSite, SITE_TRANSLATIONS } from "./siteLanguage.js";
-import { compareNewlyAdded } from "./listing.js";
+import { compareNewlyAdded, listingOffers } from "./listing.js";
 import { estimateShareText } from "./estimateShare.js";
 
 const shareMoney = value => `RM ${value.toFixed(2)}`;
 test("mortgage clipboard text includes current inputs, costs and selected offer URL", () => {
   const text = estimateShareText({ listing, kind:"WTS", amount:330000, margin:90, rate:4, years:35, money:shareMoney, origin:"https://property.myeviv.com" });
-  assert.match(text,/\*Mortgage estimate\*\nWTL1 · Example home/);
-  assert.match(text,/\*Property price \(RM\):\* RM 330000.00/);
-  assert.match(text,/\*Loan amount:\* RM 297000.00/);
-  assert.match(text,/\*Estimated cash upfront:\* RM 47922.50/);
-  assert.match(text,/assuming no other debts/);
+  assert.match(text,/\*Mortgage estimate\*\n\nWTL1 · Example home/);
+  assert.match(text,/Property price \(RM\): RM 330000.00/);
+  assert.match(text,/  • Loan amount: RM 297000.00/);
+  assert.match(text,/\*Estimated cash upfront: RM 47922.50\*/);
+  assert.match(text,/assumes no other debts/);
   assert.match(text,/https:\/\/property.myeviv.com\/i\/WTL1\?intent=WTS$/);
   const changed = estimateShareText({ listing, kind:"WTS", amount:400000, margin:80, rate:0, years:20, money:shareMoney, origin:"https://www.myeviv.com" });
-  assert.match(changed,/\*Monthly instalment:\* RM 1333.33 \/ month/);
-  assert.match(changed,/\*Down payment:\* RM 80000.00/);
+  assert.match(changed,/\*Monthly instalment: RM 1333.33 \/ month\*/);
+  assert.match(changed,/  • Down payment: RM 80000.00/);
 });
 test("rental clipboard text groups refundable deposits, fees, terms and quote limits", () => {
   const args = { listing, kind:"WTL", amount:1500, months:24, money:shareMoney, origin:"https://www.myeviv.com", t:(text,values) => translateSite("en",text,values) };
   const text = estimateShareText(args);
-  assert.match(text,/\*Tenancy term:\* 24 months/);
-  assert.match(text,/\*Rental deposit \(2 months\):\* RM 3000.00 \(Refundable\)/);
-  assert.match(text,/\*Utility deposit \(1 month\):\* RM 1500.00 \(Refundable\)/);
-  assert.match(text,/\*Advance rental \(1 month\):\* RM 1500.00\n/);
-  assert.match(text,/\*TA stamping:\* RM 226.00/);
-  assert.match(text,/\*Estimated move-in cash:\* RM 6726.00/);
+  assert.match(text,/Tenancy term: 24 months/);
+  assert.match(text,/  • Rental deposit \(2 months\): RM 3000.00 \(Refundable\)/);
+  assert.match(text,/  • Utility deposit \(1 month\): RM 1500.00 \(Refundable\)/);
+  assert.match(text,/  • Advance rental \(1 month\): RM 1500.00\n/);
+  assert.match(text,/  • TA stamping: RM 226.00/);
+  assert.match(text,/\*TA & legal fees: RM 726.00\*/);
+  assert.match(text,/\*Estimated move-in cash: RM 6726.00\*/);
+  assert.doesNotMatch(text,/subtotal|\n\n\n|\*\*/);
   assert.match(text,/https:\/\/www.myeviv.com\/i\/WTL1\?intent=WTL$/);
-  assert.match(estimateShareText({...args,amount:10001}),/\*Estimated move-in cash:\* Quote needed/);
+  assert.match(estimateShareText({...args,amount:10001}),/\*Estimated move-in cash: Quote needed\*/);
   assert.match(estimateShareText({...args,t:(text,values)=>translateSite("zh",text,values)}),/租/);
   assert.equal(estimateShareText({...args,amount:""}),"");
   assert.equal(estimateShareText({...args,listing:null}),"");
 });
 
 const listing = { code: "WTL1", publicId: "public-1", slug: "home-1", title: "Example home", location: "Klang", price: 1500, intent: "WTL", alternateIntent: "WTS" };
+test("dual offers resolve sale and rental prices independently of primary intent", () => {
+  const expected = [{intent:"WTS",price:458000},{intent:"WTL",price:1500}];
+  assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:1500}),expected);
+  assert.deepEqual(listingOffers({intent:"WTL",price:1500,alternateIntent:"WTS",alternatePrice:458000}),expected);
+  assert.deepEqual(listingOffers({intent:"WTL",price:1500}),[{intent:"WTL",price:1500}]);
+  assert.deepEqual(listingOffers({intent:"WTS",price:458000,alternateIntent:"WTL",alternatePrice:null}),[{intent:"WTS",price:458000},{intent:"WTL",price:null}]);
+  assert.deepEqual(listingOffers(null),[]);
+});
+test("dual detail pages render both estimates and equally styled offer controls", () => {
+  const source = readFileSync(new URL("../pages/PropertyPage.jsx",import.meta.url),"utf8");
+  assert.match(source,/offers.filter\(offer => Number.isFinite\(offer.price\) && offer.price > 0\).map/);
+  assert.match(source,/MortgageEstimate key=\{`\$\{listing.code\}-WTS-\$\{offer.price\}`\} price=\{offer.price\}/);
+  assert.match(source,/RentalMoveInEstimate key=\{`\$\{listing.code\}-WTL-\$\{offer.price\}`\} price=\{offer.price\}/);
+  assert.match(source,/className="detail-offer" aria-pressed=\{displayIntent === offer.intent\}/);
+  assert.doesNotMatch(source,/Also available to|detail-price-rental|detail-price-sale/);
+});
 test("catalogue starts with 6 newest properties and loads another 6 only by button", () => {
   const source = readFileSync(new URL("../pages/HomePage.jsx",import.meta.url),"utf8");
   assert.match(source,/INITIAL_VISIBLE_COUNT = 6/);

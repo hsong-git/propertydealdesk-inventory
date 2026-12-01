@@ -15,7 +15,7 @@ import { compareRecentlyUpdated, formatDateTime, normalizeInventoryFilter } from
 import { COMBINED_CATALOGUE } from "../config/catalogueSite.js";
 import { buildLocationOptions, buildLocationCounts } from "../utils/locationFilter";
 import { normalizeMultiFilters, readFilterParams, writeFilterParams } from "../utils/multiSelect.js";
-import { matchesCatalogueFilters, normalizeCatalogueIntent, offerForIntent } from "../utils/catalogueFilter.js";
+import { matchesCatalogueFilters, normalizeCatalogueIntent, offerForFilters } from "../utils/catalogueFilter.js";
 import { analyticsSource, trackEvent } from "../utils/analytics.js";
 import { AreaLinks } from "../components/AreaLinks";
 import { compareNewlyAdded } from "../utils/listing.js";
@@ -100,8 +100,8 @@ export function HomePage() {
     const filtered = items.filter(item => matchesCatalogueFilters(item, filters, catalogueMode, locationDictionary));
     return [...filtered].sort((a, b) => {
       if (filters.sort === "newest") return compareNewlyAdded(a, b);
-      if (filters.sort === "price-asc") return offerForIntent(a, filters.intent).price - offerForIntent(b, filters.intent).price;
-      if (filters.sort === "price-desc") return offerForIntent(b, filters.intent).price - offerForIntent(a, filters.intent).price;
+      if (filters.sort === "price-asc") return offerForFilters(a, filters).price - offerForFilters(b, filters).price;
+      if (filters.sort === "price-desc") return offerForFilters(b, filters).price - offerForFilters(a, filters).price;
       if (filters.sort === "title") return a.title.localeCompare(b.title);
       return compareRecentlyUpdated(a, b);
     });
@@ -207,7 +207,7 @@ export function HomePage() {
           <CatalogueFilters filters={filters} setFilters={setFilters} options={options} activeCount={activeCount} onReset={reset} onShare={shareSearch} shareCopied={shareCopied} shareBusy={shareBusy} shareError={shareError} shareReady={shortSearch?.target === shareUrl && typeof navigator.share === "function"} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
           {tSite(loading ? <div className="state-card"><LoaderCircle className="spin" /><strong>{tSite("Loading public inventory…")}</strong></div> : null)}
           {tSite(error ? <div className="state-card error"><strong>{tSite(error)}</strong><span>{tSite("Please refresh the page or contact HS Ong directly.")}</span></div> : null)}
-          {tSite(!loading && !error && results.length ? <div className="property-grid">{tSite(results.slice(0, visible).map((listing) => <PropertyCard key={listing.publicId} listing={listing} displayIntent={filters.intent} isNew={newListingIds.has(listing.publicId)} />))}</div> : null)}
+          {tSite(!loading && !error && results.length ? <div className="property-grid">{tSite(results.slice(0, visible).map((listing) => <PropertyCard key={listing.publicId} listing={listing} displayIntent={offerForFilters(listing, filters).intent} isNew={newListingIds.has(listing.publicId)} />))}</div> : null)}
           {tSite(!loading && !error && !results.length ? <div className="state-card"><strong>{tSite(items.length ? "No properties match these filters." : "No published properties are currently available.")}</strong><span>{tSite(items.length ? "Try clearing one or more filters to see other opportunities." : "Please check back after the next approved inventory publication.")}</span>{tSite(items.length ? <button className="button secondary" type="button" onClick={reset}>{tSite("Reset Filters")}</button> : null)}</div> : null)}
           {!loading && !error && visible < results.length ? <div className="load-more"><button className="button primary catalogue-show-more" type="button" onClick={() => loadMore("button")}><span>{tSite("Show more")}</span><ArrowDown size={18} aria-hidden="true" /></button></div> : null}
           <AreaLinks allLocations counts={options.locationCounts} searchParams={catalogueSearchParams(filters, catalogueMode)} />

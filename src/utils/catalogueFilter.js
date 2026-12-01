@@ -12,16 +12,29 @@ export const offerForIntent = (listing, intent) => (
       : null
 );
 
+// Match both bounds against the same offer. With All selected, either the sale
+// or rental offer can qualify; prefer the primary offer when both qualify.
+export function offerForFilters(listing, filters = {}) {
+  const intent = normalizeCatalogueIntent(filters.intent);
+  const offers = [{ intent: listing.intent, price: listing.price }];
+  if (listing.alternateIntent && listing.alternateIntent !== listing.intent) {
+    offers.push({ intent: listing.alternateIntent, price: listing.alternatePrice });
+  }
+  return offers.find(offer => (!intent || offer.intent === intent)
+    && ((!filters.minPrice && !filters.maxPrice)
+      || (offer.price != null && offer.price !== "" && Number.isFinite(Number(offer.price)) && Number(offer.price) > 0
+        && (!filters.minPrice || Number(offer.price) >= Number(filters.minPrice))
+        && (!filters.maxPrice || Number(offer.price) <= Number(filters.maxPrice))))) || null;
+}
+
 export function matchesCatalogueFilters(item, filters, mode, dictionary, { ignoreLocation = false } = {}) {
-  const offer = offerForIntent(item, filters.intent);
+  const offer = offerForFilters(item, filters);
   const locations = selectedValues(filters.location);
   return matchesInventoryFilter(item, filters.classification)
     && matchesKeywordSearch(item, filters.keyword)
     && Boolean(offer)
     && matchesSelection(item.propertyType, filters.propertyType)
     && (ignoreLocation || !locations.length || locations.some(location => matchesLocationFilter(item, location, dictionary)))
-    && (!filters.minPrice || offer.price >= Number(filters.minPrice))
-    && (!filters.maxPrice || offer.price <= Number(filters.maxPrice))
     && (!filters.bedrooms || Number(item.bedrooms || 0) >= Number(filters.bedrooms))
     && matchesSelection(item.furnishing, filters.furnishing);
 }

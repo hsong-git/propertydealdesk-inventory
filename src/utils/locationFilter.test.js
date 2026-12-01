@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { matchesSelection, normalizeMultiFilters, readFilterParams, selectedValues, writeFilterParams, filterMultiSelectOptions } from "./multiSelect.js";
 import { buildLocationOptions, buildLocationCounts, canonicalLocationsForListing, matchesKeywordSearch, matchesLocationFilter, normalizeLocationDictionary } from "./locationFilter.js";
-import { matchesCatalogueFilters, normalizeCatalogueIntent, offerForIntent } from "./catalogueFilter.js";
+import { matchesCatalogueFilters, normalizeCatalogueIntent, offerForIntent, offerForFilters } from "./catalogueFilter.js";
 import { topLocationsByCount } from "./locationFilter.js";
 
 test("popular locations rank by descending count, use alphabetical ties and show at most ten", () => {
@@ -36,6 +37,37 @@ test("All intent includes sale, rental and dual offers once and sorts on the dis
   const keys = { intent: "intent" }, defaults = { intent: "" };
   assert.equal(writeFilterParams(defaults, keys, defaults).toString(), "");
   assert.equal(readFilterParams(new URLSearchParams("intent=WTL"), keys, defaults).intent, "WTL");
+});
+
+test("All price filtering matches either complete offer, including WTSL0001 at RM2200", () => {
+  const dual = { code:"WTSL0001", intent:"WTS", price:789000, alternateIntent:"WTL", alternatePrice:2200, location:"Bandar Bukit Tinggi" };
+  const filters = { intent:"", location:["Bukit Tinggi"], maxPrice:"2200" };
+  assert.equal(matchesCatalogueFilters(dual,filters,"all"),true);
+  assert.deepEqual(offerForFilters(dual,filters),{intent:"WTL",price:2200});
+  assert.equal(matchesCatalogueFilters(dual,{...filters,maxPrice:"2199"},"all"),false);
+  assert.equal(matchesCatalogueFilters(dual,{...filters,intent:"WTS"},"all"),false);
+  assert.equal(matchesCatalogueFilters(dual,{...filters,intent:"WTL"},"all"),true);
+  assert.equal(matchesCatalogueFilters(dual,{...filters,minPrice:"2200"},"all"),true);
+  assert.equal(matchesCatalogueFilters(dual,{...filters,minPrice:"3000",maxPrice:"800000"},"all"),true);
+  // The rental cannot satisfy the maximum while the sale satisfies the minimum.
+  assert.equal(matchesCatalogueFilters(dual,{...filters,minPrice:"3000",maxPrice:"5000"},"all"),false);
+  assert.deepEqual(offerForFilters(dual,{intent:""}),{intent:"WTS",price:789000});
+  assert.deepEqual(offerForFilters(dual,{intent:"All",maxPrice:2200}),{intent:"WTL",price:2200});
+  const rentalPrimary = {...dual,intent:"WTL",price:2200,alternateIntent:"WTS",alternatePrice:789000};
+  assert.deepEqual(offerForFilters(rentalPrimary,{minPrice:700000}),{intent:"WTS",price:789000});
+  for (const alternatePrice of [null,undefined,"",NaN,0]) {
+    assert.equal(offerForFilters({...dual,alternatePrice},filters),null);
+  }
+  const rent = {intent:"WTL",price:2500,location:"Bukit Tinggi"};
+  const matched = [dual,rent].filter(item=>matchesCatalogueFilters(item,{maxPrice:3000},"all"));
+  assert.deepEqual(matched.sort((a,b)=>offerForFilters(a,{maxPrice:3000}).price-offerForFilters(b,{maxPrice:3000}).price),[dual,rent]);
+});
+
+test("catalogue cards and sorting use the price-filter-matched offer", () => {
+  const home = readFileSync(new URL("../pages/HomePage.jsx",import.meta.url),"utf8");
+  assert.match(home,/displayIntent=\{offerForFilters\(listing, filters\).intent\}/);
+  assert.match(home,/offerForFilters\(a, filters\).price - offerForFilters\(b, filters\).price/);
+  assert.match(home,/offerForFilters\(b, filters\).price - offerForFilters\(a, filters\).price/);
 });
 
 test("counted dropdowns hide zero and missing counts without affecting uncounted filters", () => {

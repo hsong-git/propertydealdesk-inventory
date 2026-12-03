@@ -1,9 +1,9 @@
 {
   "schema": "propertydealdesk-public-inventory",
   "schema_version": "1.3",
-  "inventoryVersion": "2026.12.03.1",
-  "generated_at": "2026-12-03T02:41:09Z",
-  "publishedAt": "2026-12-03T02:41:09Z",
+  "inventoryVersion": "2026.12.03.2",
+  "generated_at": "2026-12-03T09:56:24Z",
+  "publishedAt": "2026-12-03T09:56:24Z",
   "isMockData": false,
   "notice": "Generated from SMI explicitly approved for public catalogue publication.",
   "listings": [
@@ -1236,52 +1236,6 @@
       "ad_page": "/inventory/WTL0112/ad-page.webp"
     },
     {
-      "public_id": "pub_f49c7ad3be892a97e64bf7d8",
-      "code": "WTL0113",
-      "intent": "WTL",
-      "visibility": "listed",
-      "slug": "wtl0113-4r3b-double-storey-house-avani-bukit-raja-klang-avani-bukit-raja-klang",
-      "title": "4R3B Double Storey House @ Avani Bukit Raja, Klang",
-      "property_type": "Terrace House - 2 Storey",
-      "location": "Avani Bukit Raja, Klang",
-      "price": 3000,
-      "alternate_intent": null,
-      "alternate_price": null,
-      "accept_all_races": false,
-      "description": "Terrace House - 2 Storey at Avani Bukit Raja, Klang. Contact HS Ong to confirm current availability and viewing details.",
-      "bedroom_count": 4,
-      "bathroom_count": 3,
-      "built_up_sqft": 2200,
-      "land_size": "22 × 75 ft",
-      "furnishing": "Full",
-      "facing_direction": "North",
-      "unit_type": "Intermediate",
-      "availability": "Available",
-      "featured": false,
-      "created_at": "2026-11-20T02:22:13Z",
-      "listed_at": "2026-11-20T10:22:13Z",
-      "posting_copy": "*WTL*\n\n*4R3B Double Storey House @ Avani Bukit Raja, Klang*\nRental *RM3,000*\n\n*Property Details*\n- Property Type : Terrace House - 2 Storey\n- Property Unit Type: Intermediate\n- Location: Avani Bukit Raja, Klang\n- Furnishing: Full\n- Unit Dimensions: 22 × 75\n- Size Approx. 2200 sqft\n- 4 Bedrooms | 3 Bathrooms\n- Facing Direction: North\n\n*Furnishing Included*\n- Sofa\n- Dining Set\n- Lighting and Ceiling Fans\n- Air Conditioners\n- Beds\n- Washing Machine\n- Refrigerator\n- Water Heater\n- TV and TV Console\n- Table top and Cabinet\n- Cooking Hob and Hood\n\n*Feature Highlights*\n- Gated & guarded neighborhood\n- Subject to revised rental terms and conditions for foreigners.\n\n*AVAILABLE FROM 01/01/2027*\n\n*Tenant eligibility*: Prefer locals and selective tenant profile only.\n\nContact\nHS ONG\n60163132865\nWTL0113\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTL0113?src=c1",
-      "updated_at": "2026-12-03T00:28:31Z",
-      "cover_photo": "/inventory/WTL0113/ad-page.webp",
-      "photos": [
-        "/inventory/WTL0113/ad-page.webp",
-        "/inventory/WTL0113/cover.webp",
-        "/inventory/WTL0113/photo-02.webp",
-        "/inventory/WTL0113/photo-03.webp",
-        "/inventory/WTL0113/photo-04.webp",
-        "/inventory/WTL0113/photo-05.webp",
-        "/inventory/WTL0113/photo-06.webp",
-        "/inventory/WTL0113/photo-07.webp",
-        "/inventory/WTL0113/photo-08.webp"
-      ],
-      "features": [
-        "Gated & guarded neighborhood Subject to revised rental terms and conditions for foreigners."
-      ],
-      "amenities": [],
-      "why_this_property": [],
-      "ad_page": "/inventory/WTL0113/ad-page.webp"
-    },
-    {
       "public_id": "pub_0b488be18c157157b30171fe",
       "code": "WTL0114",
       "intent": "WTL",
@@ -1391,7 +1345,7 @@
       "created_at": "2026-11-30T03:03:01Z",
       "listed_at": "2026-11-30T11:03:01Z",
       "posting_copy": "*WTL*\n\n*3R2B Fully Furnishing @ Maple Residences, Klang*\nRental *RM2,000*\n\n*Property Details*\n- Property Type : Condominium/Apartment\n- Property Unit Type: Intermediate\n- Location: Maple Residence, Bandar Bestari Klang\n- Furnishing: Full\n- Size Approx. 800 sqft\n- 3 Bedrooms | 2 Bathrooms\n- Car Parks: 2\n\n*Furnishing Included*\n- Sofa\n- Dining Set\n- Lighting and Ceiling Fans\n- Air Conditioners\n- Beds\n- Washing Machine\n- Refrigerator\n- Water Heater\n- TV and TV Console\n- Table top and Cabinet\n- Cooking Hob and Hood\n\n*Feature Highlights*\n- High Floor\n- Parking at Ground Floor\n\n*AVAILABLE FROM 01/12/2026*\n\n*Tenant eligibility*: Subject to the owner’s review of the tenant profile.\n\nContact\nHS ONG\n60163132865\nWTL0117\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTL0117?src=c1",
-      "updated_at": "2026-12-03T00:28:31Z",
+      "updated_at": "2026-12-03T03:18:06Z",
       "cover_photo": "/inventory/WTL0117/ad-page.webp",
       "photos": [
         "/inventory/WTL0117/ad-page.webp",
@@ -1439,7 +1393,7 @@
       "created_at": "2026-12-03T01:02:53Z",
       "listed_at": "2026-12-03T09:02:53Z",
       "posting_copy": "*WTL*\n\n*5R4B 3 Storey House @ Armaya Bandar Botanik Klang*\nRental *RM2,200*\n\n*Property Details*\n- Property Type : Terrace House\n- Property Unit Type: Intermediate\n- Location: Armaya Bandar Botanik Klang\n- Furnishing: Partial\n- Unit Dimensions: 20 × 75\n- Size Approx. 2600 sqft\n- 5 Bedrooms | 4 Bathrooms\n- Facing Direction: North\n\n*Furnishing Included*\n- Lighting and Ceiling Fans\n\n*Feature Highlights*\n- Big house with 5 bedrooms and 4 bathrooms\n- Solar water heater\n- Gated and Guarded\n- Airconds and furnishing can be discussed.\n\n*Tenant eligibility*: Subject to the owner’s review of the tenant profile.\n\nContact\nHS ONG\n60163132865\nWTL0118\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTL0118?src=c1",
-      "updated_at": "2026-12-03T02:39:08Z",
+      "updated_at": "2026-12-03T03:27:19Z",
       "cover_photo": "/inventory/WTL0118/ad-page.webp",
       "photos": [
         "/inventory/WTL0118/ad-page.webp",
@@ -2572,7 +2526,7 @@
       "created_at": "2026-06-28T07:02:58Z",
       "listed_at": "2026-06-28T15:02:58Z",
       "posting_copy": "*WTS*\n\n*Tmn Sentosa Double Storey Terrace House*\nSelling Price: *RM550,000*\n\n*Property Details*\n- Property Type : Terrace House - 2 Storey\n- Property Unit Type: Intermediate\n- Location: Taman Sentosa Klang\n- Unit Dimensions: 24 × 50\n- Size Approx. 1200 sqft\n- 3 Bedrooms | 2 Bathrooms\n\n*Feature Highlights*\n- Fully Extended Balcony\n- Spacious car porch\n\n*AVAILABLE NOW!!!*\n\nContact\nHS ONG\n60163132865\nWTS1003\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTS1003?src=c1",
-      "updated_at": "2026-12-03T00:44:24Z",
+      "updated_at": "2026-12-03T03:44:01Z",
       "cover_photo": "/inventory/WTS1003/ad-page.webp",
       "photos": [
         "/inventory/WTS1003/ad-page.webp",
@@ -4323,7 +4277,7 @@
       "created_at": "2026-11-19T01:37:45Z",
       "listed_at": "2026-11-19T09:37:44Z",
       "posting_copy": "*WTS*\n\n*Renovated Condominium at Casa Tropicana for sale*\nSelling Price: *RM380,000*\n\n*Property Details*\n- Property Type : Condominium/Apartment\n- Property Unit Type: Intermediate\n- Location: Casa Tropicana\n- Size Approx. 892 sqft\n- 2 Bedrooms | 2 Bathrooms\n- Car Parks: 2\n- Extra Rooms: 0\n\n*Feature Highlights*\n- 2 car parks\n- Non Bumi Leasehold\n- Faces the main road (Tropicana Avenue).\n- The monthly maintenance fee is RM260.\n\n*AVAILABLE NOW!!!*\n\nContact\nHS ONG\n60163132865\nWTS1049\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTS1049?src=c1",
-      "updated_at": "2026-12-03T00:28:31Z",
+      "updated_at": "2026-12-03T03:30:19Z",
       "cover_photo": "/inventory/WTS1049/ad-page.webp",
       "photos": [
         "/inventory/WTS1049/ad-page.webp",
@@ -4370,7 +4324,7 @@
       "created_at": "2026-11-24T02:02:13Z",
       "listed_at": "2026-11-24T10:02:13Z",
       "posting_copy": "*WTS*\n\n*3R2B Repainted Looks Like New @ Seri Mutiara Apartment, Setia Alam*\nSelling Price: *RM330,000*\n\n*Property Details*\n- Property Type : Condominium/Apartment\n- Property Unit Type: Intermediate\n- Location: Seri Mutiara Apartment, Setia Alam\n- Size Approx. 939 sqft\n- 3 Bedrooms | 2 Bathrooms\n- Car Parks: 2\n- Lot Type: Non Bumi Lot\n- Tenure: Freehold\n\n*Feature Highlights*\n- The 2 car park at the ground, side by side\n- Just got repainted the whole house and grills\n- Looks like new\n\nContact\nHS ONG\n60163132865\nWTS1050\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTS1050?src=c1",
-      "updated_at": "2026-12-03T00:28:31Z",
+      "updated_at": "2026-12-03T03:28:09Z",
       "cover_photo": "/inventory/WTS1050/ad-page.webp",
       "photos": [
         "/inventory/WTS1050/ad-page.webp",

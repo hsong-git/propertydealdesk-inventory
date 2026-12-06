@@ -1,9 +1,9 @@
 {
   "schema": "propertydealdesk-public-inventory",
   "schema_version": "1.3",
-  "inventoryVersion": "2026.12.06.1",
-  "generated_at": "2026-12-06T02:30:23Z",
-  "publishedAt": "2026-12-06T02:30:23Z",
+  "inventoryVersion": "2026.12.06.2",
+  "generated_at": "2026-12-06T03:25:40Z",
+  "publishedAt": "2026-12-06T03:25:40Z",
   "isMockData": false,
   "notice": "Generated from SMI explicitly approved for public catalogue publication.",
   "listings": [
@@ -1329,15 +1329,15 @@
       "code": "WTL0118",
       "intent": "WTL",
       "visibility": "listed",
-      "slug": "wtl0118-5r4b-3-storey-house-penaga-bandar-botanik-klang-armaya-bandar-botanik-klang",
+      "slug": "wtl0118-5r4b-3-storey-house-penaga-bandar-botanik-klang-penaga-bandar-botanik-klang",
       "title": "5R4B 3 Storey House @ Penaga Bandar Botanik Klang",
       "property_type": "Terrace House",
-      "location": "Armaya Bandar Botanik Klang",
+      "location": "Penaga Bandar Botanik Klang",
       "price": 2200,
       "alternate_intent": null,
       "alternate_price": null,
       "accept_all_races": null,
-      "description": "Terrace House at Armaya Bandar Botanik Klang. Contact HS Ong to confirm current availability and viewing details.",
+      "description": "Terrace House at Penaga Bandar Botanik Klang. Contact HS Ong to confirm current availability and viewing details.",
       "bedroom_count": 5,
       "bathroom_count": 4,
       "built_up_sqft": 2600,
@@ -1349,8 +1349,8 @@
       "featured": false,
       "created_at": "2026-12-03T01:02:53Z",
       "listed_at": "2026-12-03T09:02:53Z",
-      "posting_copy": "*WTL*\n\n*5R4B 3 Storey House @ Penaga Bandar Botanik Klang*\nRental *RM2,200*\n\n*Property Details*\n- Property Type : Terrace House\n- Property Unit Type: Intermediate\n- Location: Armaya Bandar Botanik Klang\n- Furnishing: Partial\n- Unit Dimensions: 20 × 75\n- Size Approx. 2600 sqft\n- 5 Bedrooms | 4 Bathrooms\n- Facing Direction: North\n\n*Furnishing Included*\n- Lighting and Ceiling Fans\n\n*Feature Highlights*\n- Big house with 5 bedrooms and 4 bathrooms\n- Solar water heater\n- Gated and Guarded\n- Airconds and furnishing can be discussed.\n\n*Tenant eligibility*: Subject to the owner’s review of the tenant profile.\n\nContact\nHS ONG\n60163132865\nWTL0118\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTL0118?src=c1",
-      "updated_at": "2026-12-06T02:29:29Z",
+      "posting_copy": "*WTL*\n\n*5R4B 3 Storey House @ Penaga Bandar Botanik Klang*\nRental *RM2,200*\n\n*Property Details*\n- Property Type : Terrace House\n- Property Unit Type: Intermediate\n- Location: Penaga Bandar Botanik Klang\n- Furnishing: Partial\n- Unit Dimensions: 20 × 75\n- Size Approx. 2600 sqft\n- 5 Bedrooms | 4 Bathrooms\n- Facing Direction: North\n\n*Furnishing Included*\n- Lighting and Ceiling Fans\n\n*Feature Highlights*\n- Big house with 5 bedrooms and 4 bathrooms\n- Solar water heater\n- Gated and Guarded\n- Airconds and furnishing can be discussed.\n\n*Tenant eligibility*: Subject to the owner’s review of the tenant profile.\n\nContact\nHS ONG\n60163132865\nWTL0118\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTL0118?src=c1",
+      "updated_at": "2026-12-06T03:18:22Z",
       "cover_photo": "/inventory/WTL0118/ad-page.webp",
       "photos": [
         "/inventory/WTL0118/ad-page.webp",
@@ -4626,61 +4626,6 @@
       "why_this_property": [],
       "cmi_agent_name": "KS TAN",
       "ad_page": "/inventory/WTSL0008/ad-page.webp"
-    },
-    {
-      "public_id": "pub_93519f7c9439bbb5533d429e",
-      "code": "WTSL0009",
-      "intent": "WTL",
-      "visibility": "listed",
-      "slug": "wtsl0009-4r2b-newly-refurbished-1-storey-terrace-house-taman-sentosa-next-to-nsk-taman-sri-sentosa-perdana-klang",
-      "title": "4R2B Newly Refurbished 1 Storey Terrace House @ Taman Sentosa Next to NSK",
-      "property_type": "Terrace House - 1 Storey",
-      "location": "Taman Sri Sentosa Perdana, Klang",
-      "price": 1500,
-      "alternate_intent": "WTS",
-      "alternate_price": 458000,
-      "accept_all_races": true,
-      "description": "Terrace House - 1 Storey at Taman Sri Sentosa Perdana, Klang. Contact HS Ong to confirm current availability and viewing details.",
-      "bedroom_count": 4,
-      "bathroom_count": 2,
-      "built_up_sqft": 1540,
-      "land_size": "20 × 70 ft",
-      "furnishing": "Partial",
-      "facing_direction": "North East",
-      "unit_type": "Intermediate",
-      "availability": "Available",
-      "featured": false,
-      "created_at": "2026-10-12T05:57:59Z",
-      "listed_at": null,
-      "posting_copy": "*WTS / WTL*\n\n*4R2B Newly Refurbished 1 Storey Terrace House @ Taman Sentosa Next to NSK*\nSelling Price: *RM458,000*\nRental *RM1,500*\n\n*Property Details*\n- Property Type : Terrace House - 1 Storey\n- Property Unit Type: Intermediate\n- Location: Taman Sri Sentosa Perdana, Klang\n- Furnishing: Partial\n- Unit Dimensions: 20 × 70\n- Size Approx. 1540 sqft\n- 4 Bedrooms | 2 Bathrooms\n- Facing Direction: North East\n\n*Furnishing Included*\n- Lighting and Ceiling Fans\n- Table top and Cabinet\n\n*Feature Highlights*\n- Newly refurbished.\n- Walking distance to NSK Hypermarket.\n\n*AVAILABLE NOW!!!*\n\n*Tenant eligibility*: All suitable tenants are welcome.\n\nContact\nHS ONG\n60163132865\nWTSL0009\n\n🤝 Co-broke welcome\n🏠 Listing details & photos in:\nhttps://property.myeviv.com/i/WTSL0009?src=c1",
-      "updated_at": "2026-12-05T00:22:09Z",
-      "cover_photo": "/inventory/WTSL0009/ad-page.webp",
-      "photos": [
-        "/inventory/WTSL0009/ad-page.webp",
-        "/inventory/WTSL0009/cover.webp",
-        "/inventory/WTSL0009/photo-02.webp",
-        "/inventory/WTSL0009/photo-03.webp",
-        "/inventory/WTSL0009/photo-04.webp",
-        "/inventory/WTSL0009/photo-05.webp",
-        "/inventory/WTSL0009/photo-06.webp",
-        "/inventory/WTSL0009/photo-07.webp",
-        "/inventory/WTSL0009/photo-08.webp",
-        "/inventory/WTSL0009/photo-09.webp",
-        "/inventory/WTSL0009/photo-10.webp",
-        "/inventory/WTSL0009/photo-11.webp"
-      ],
-      "features": [
-        "Newly refurbished. Walking distance to NSK Hypermarket."
-      ],
-      "amenities": [],
-      "why_this_property": [],
-      "ad_page": "/inventory/WTSL0009/ad-page.webp",
-      "videos": [
-        "/inventory/WTSL0009/video-7ad1cdcd3e7bcd6d3b0e.mp4"
-      ],
-      "legacy_codes": [
-        "WTL0009"
-      ]
     }
   ]
 }

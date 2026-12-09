@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mortgageEstimate, purchaseCosts, rentalMoveInEstimate, areaMapLinks, formatViewingDateInput, parseViewingDate, displayViewingDate, validViewingTime, validViewingDate, malaysiaToday, viewingMessage } from "./propertyTools.js";
+import { mortgageEstimate, purchaseCosts, rentalMoveInEstimate, rentalBookingEstimate, areaMapLinks, formatViewingDateInput, parseViewingDate, displayViewingDate, validViewingTime, validViewingDate, malaysiaToday, viewingMessage } from "./propertyTools.js";
 import { readFileSync } from "node:fs";
 import { normalizeShortlist, resolveShortlist, shortlistMessage } from "./shortlist.js";
 import { translateSite, SITE_TRANSLATIONS } from "./siteLanguage.js";
@@ -124,6 +124,17 @@ test("mortgage cash group contains only upfront costs, not the financed loan or 
   for (const label of ["Down payment","Stamp duty (transfer)","Stamp duty (loan, 0.5%)","Legal fee SPA (est.)","Legal fee loan (est.)","Estimated cash upfront"]) assert.ok(group.includes(label));
   assert.doesNotMatch(group,/Loan amount|Illustrative income/);
 });
+test("booking payment shows rent plus SST separately without changing move-in totals", () => {
+  assert.deepEqual(rentalBookingEstimate(1400),{rent:1400,sst:112,total:1512});
+  assert.deepEqual(rentalBookingEstimate(1500),{rent:1500,sst:120,total:1620});
+  assert.deepEqual(rentalBookingEstimate(1800.5),{rent:1800.5,sst:144.04,total:1944.54});
+  assert.equal(rentalMoveInEstimate(1400).upfront,6178);
+  for (const rent of ["",null,undefined,0,-1,NaN,Infinity,10000001]) assert.equal(rentalBookingEstimate(rent),null);
+  const source = readFileSync(new URL("../components/PropertyTools.jsx",import.meta.url),"utf8");
+  assert.match(source,/rental-cost-group rental-booking-group/);
+  for (const field of ["booking.rent", "booking.sst", "booking.total"]) assert.ok(source.includes(`money(${field})`));
+});
+
 test("rental move-in cash separates 2+1 deposits, first month and current agreement costs", () => {
   assert.deepEqual(rentalMoveInEstimate(1500), { rentalDeposit:3000, utilityDeposit:1500, advance:1500, deposits:4500, rentalSubtotal:6000, stampDuty:72, copyDuty:10, stampingTotal:82, legalFee:500, otherCharges:0, agreementCosts:582, upfront:6582 });
   assert.equal(rentalMoveInEstimate(1500,24).stampDuty,216);

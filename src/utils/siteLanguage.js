@@ -3,6 +3,9 @@ import { translateInquiry, normalizeInquiryLanguage } from "./inquiryLanguage.js
 // Interface translations only. Original listing names, descriptions and posting
 // copy are kept as supplied rather than silently machine-translated.
 export const SITE_TRANSLATIONS = {
+  "Booking fee (1 month’s rent)": ["Fi tempahan (sewa 1 bulan)", "预订费（1个月租金）"],
+  "SST (8%)": ["SST (8%)", "服务税（8%）"],
+  "Total booking payment": ["Jumlah bayaran tempahan", "预订付款总额"],
   "Property price": ["Harga hartanah", "房产价格"],
   "Loan margin(%)": ["Margin pinjaman(%)", "贷款成数(%)"],
   "Interest rate(%)": ["Kadar faedah(%)", "利率(%)"],

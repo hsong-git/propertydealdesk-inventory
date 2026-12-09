@@ -19,6 +19,17 @@ export function rentalMoveInEstimate(rent, months = 12, otherCharges = 0, legalQ
     upfront: agreementCosts == null ? null : deposits + advance + agreementCosts };
 }
 
+// Existing booking policy: one month's rent plus 8% SST. Keep this separate
+// from move-in costs so displaying it does not add the advance rent twice.
+export function rentalBookingEstimate(rent) {
+  if (rent === "" || rent == null) return null;
+  const amount = Number(rent);
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1e7) return null;
+  const rentCents = Math.round(amount * 100);
+  const sstCents = Math.round(rentCents * .08);
+  return { rent: rentCents / 100, sst: sstCents / 100, total: (rentCents + sstCents) / 100 };
+}
+
 export function mortgageEstimate(price, margin, annualRate, years) {
   if ([price, margin, annualRate, years].some(value => value === "" || value == null)) return null;
   const [p, m, r, y] = [price, margin, annualRate, years].map(Number);

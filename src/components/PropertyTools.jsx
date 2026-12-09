@@ -3,7 +3,7 @@ import { CalendarDays, Copy, Check, Info, MapPin, MessageCircle } from "lucide-r
 import { agentProfile } from "../config/agentProfile.js";
 import { openWhatsApp } from "../utils/whatsapp.js";
 import { postingFootnoteOrigin } from "../utils/listing.js";
-import { areaMapLinks, mortgageEstimate, purchaseCosts, rentalMoveInEstimate, malaysiaToday, displayViewingDate, formatViewingDateInput, parseViewingDate, validViewingDate, validViewingTime, viewingMessage } from "../utils/propertyTools.js";
+import { areaMapLinks, mortgageEstimate, purchaseCosts, rentalMoveInEstimate, rentalBookingEstimate, malaysiaToday, displayViewingDate, formatViewingDateInput, parseViewingDate, validViewingDate, validViewingTime, viewingMessage } from "../utils/propertyTools.js";
 import { trackEvent } from "../utils/analytics.js";
 import { useInquiryLanguage } from "./InquiryLanguage";
 import { estimateShareText, MORTGAGE_NOTE, RENTAL_NOTE } from "../utils/estimateShare.js";
@@ -128,6 +128,7 @@ export function RentalMoveInEstimate({ price, listing }) {
   const [rent, setRent] = useState(String(price));
   const [months, setMonths] = useState("12");
   const estimate = rentalMoveInEstimate(rent, months);
+  const booking = rentalBookingEstimate(rent);
   const money = value => new Intl.NumberFormat(language === "zh" ? "zh-MY" : language === "ms" ? "ms-MY" : "en-MY", { style: "currency", currency: "MYR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   return <section className="detail-section rental-estimate property-tool"><h2>{t("Rental move-in estimate")}</h2>
     <div className="mortgage-fields">
@@ -142,6 +143,11 @@ export function RentalMoveInEstimate({ price, listing }) {
       <section className="rental-cost-group"><h3>{t("TA & legal fees")}</h3><dl>
         {[["TA stamping",estimate.stampingTotal],["TA preparation / legal fee",estimate.legalFee]].map(([label,value]) => <div key={label}><dt>{t(label)}</dt><dd>{value == null ? t("Quote needed") : money(value)}</dd></div>)}
         <div className="mortgage-upfront"><dt>{t("TA & legal fees subtotal")}</dt><dd>{estimate.agreementCosts == null ? t("Quote needed") : money(estimate.agreementCosts)}</dd></div>
+      </dl></section>
+      <section className="rental-cost-group rental-booking-group"><h3>{t("Booking Payment")}</h3><dl>
+        <div><dt>{t("Booking fee (1 month’s rent)")}</dt><dd>{money(booking.rent)}</dd></div>
+        <div><dt>{t("SST (8%)")}</dt><dd>{money(booking.sst)}</dd></div>
+        <div className="mortgage-upfront"><dt>{t("Total booking payment")}</dt><dd>{money(booking.total)}</dd></div>
       </dl></section>
     </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
     <p className="text-muted estimate-description rental-booking-note">{t(RENTAL_NOTE)}</p>

@@ -1,5 +1,5 @@
 import { listingShortUrl } from "./listing.js";
-import { mortgageEstimate, purchaseCosts, rentalMoveInEstimate } from "./propertyTools.js";
+import { mortgageEstimate, purchaseCosts, rentalMoveInEstimate, rentalBookingEstimate } from "./propertyTools.js";
 
 export const MORTGAGE_NOTE = "For estimation only. Stamp duty follows the standard scale; eligible first-home buyers may receive exemptions. Your bank determines the final loan margin and interest rate.";
 export const RENTAL_NOTE = "A booking fee equivalent to 1 month’s rent plus 8% SST is payable to secure the unit. The remaining balance is payable upon signing the Tenancy Agreement (TA) and unit handover.";
@@ -23,7 +23,7 @@ export function estimateShareText({ listing, kind, amount, margin, rate, years, 
     const number = value => new Intl.NumberFormat("en-MY", { maximumFractionDigits: 2 }).format(value);
     const compact = value => `RM${new Intl.NumberFormat("en-MY", { useGrouping: false, maximumFractionDigits: 2 }).format(value)}`;
     const summary = value => value == null ? t("Quote needed") : `RM ${number(value)}`;
-    const booking = `RM${new Intl.NumberFormat("en-MY", { useGrouping: false, maximumFractionDigits: 2 }).format(Number(amount) * 1.08)}`;
+    const booking = `RM${new Intl.NumberFormat("en-MY", { useGrouping: false, maximumFractionDigits: 2 }).format(rentalBookingEstimate(amount).total)}`;
     const separator = "=====================";
     return [
       `*${t("Rental move-in estimate")}*`, "",

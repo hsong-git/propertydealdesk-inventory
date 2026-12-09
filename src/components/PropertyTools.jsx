@@ -144,12 +144,12 @@ export function RentalMoveInEstimate({ price, listing }) {
         {[["TA stamping",estimate.stampingTotal],["TA preparation / legal fee",estimate.legalFee]].map(([label,value]) => <div key={label}><dt>{t(label)}</dt><dd>{value == null ? t("Quote needed") : money(value)}</dd></div>)}
         <div className="mortgage-upfront"><dt>{t("TA & legal fees subtotal")}</dt><dd>{estimate.agreementCosts == null ? t("Quote needed") : money(estimate.agreementCosts)}</dd></div>
       </dl></section>
-      <section className="rental-cost-group rental-booking-group"><h3>{t("Booking Payment")}</h3><dl>
+    </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
+    {estimate && booking ? <section className="rental-cost-group rental-booking-group"><h3>{t("Booking Payment")}</h3><p className="text-muted">{t("Shown separately from estimated move-in cash.")}</p><dl>
         <div><dt>{t("Booking fee (1 month’s rent)")}</dt><dd>{money(booking.rent)}</dd></div>
         <div><dt>{t("SST (8%)")}</dt><dd>{money(booking.sst)}</dd></div>
         <div className="mortgage-upfront"><dt>{t("Total booking payment")}</dt><dd>{money(booking.total)}</dd></div>
-      </dl></section>
-    </div> : <p role="status">{t("Enter valid amounts within the limits shown.")}</p>}
+      </dl></section> : null}
     <p className="text-muted estimate-description rental-booking-note">{t(RENTAL_NOTE)}</p>
     <div className="mortgage-sources"><a href="https://www.easylaw.com.my/app/calculator/tenancy_output" target="_blank" rel="noopener noreferrer">{t("Reference: EasyLaw tenancy calculator")}</a></div>
   </section>;

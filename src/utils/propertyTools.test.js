@@ -132,6 +132,8 @@ test("booking payment shows rent plus SST separately without changing move-in to
   for (const rent of ["",null,undefined,0,-1,NaN,Infinity,10000001]) assert.equal(rentalBookingEstimate(rent),null);
   const source = readFileSync(new URL("../components/PropertyTools.jsx",import.meta.url),"utf8");
   assert.match(source,/rental-cost-group rental-booking-group/);
+  assert.match(source,/\{estimate && booking \? <section className="rental-cost-group rental-booking-group"/);
+  assert.match(source,/Shown separately from estimated move-in cash\./);
   for (const field of ["booking.rent", "booking.sst", "booking.total"]) assert.ok(source.includes(`money(${field})`));
 });
 

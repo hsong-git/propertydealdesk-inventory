@@ -826,6 +826,11 @@ body:has(.property-whatsapp-dock) .recent-viewing-pill { bottom: calc(88px + env
 .rental-cost-group { padding: 16px; border: 1px solid rgba(17,124,91,.18); border-radius: var(--radius-medium); background: rgba(17,124,91,.045); }
 .rental-cost-group + .rental-cost-group { margin-top: 14px; }
 .rental-cost-group h3 { margin: 0 0 14px; font-size: 14px; color: var(--color-primary); }
+.rental-booking-group { margin-top: 18px; background: transparent; }
+.rental-booking-group > p { margin: 0 0 14px; font-size: 12px; line-height: 1.5; }
+.rental-booking-group dl { margin: 0; display: grid; gap: 12px; }
+.rental-booking-group dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 13px; }
+.rental-booking-group dd { margin: 0; text-align: right; font-weight: 750; white-space: nowrap; }
 .refundable-label { display: block; margin-top: 3px; font-size: 11px; color: var(--color-primary); }
 .mortgage-fields { padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: linear-gradient(145deg, #fff, var(--color-primary-soft)); }
 .mortgage-fields label { color: var(--color-text); font-weight: 650; }

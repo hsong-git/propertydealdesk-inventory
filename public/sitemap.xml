@@ -275,12 +275,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.myeviv.com/property/wts0038-5r3b-semi-detached-house-bukit-tinggi-1-klang-extended-next-to-hin-hwa-and-smk-bukit-tinggi-south-bukit-tinggi-1</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.myeviv.com/property/wts0039-4r2b-single-storey-taman-pendamar-indah-2-port-klang-taman-pendamar-indah-2-port-klang</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
@@ -528,6 +522,12 @@
   </url>
   <url>
     <loc>https://www.myeviv.com/property/wtsl0005-3r3b-fully-furnished-endlot-unit-dynasty-condo-klang-dynasty-condo-klang</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.myeviv.com/property/wtsl0010-5r3b-semi-detached-house-bukit-tinggi-1-klang-extended-next-to-hin-hwa-and-smk-bukit-tinggi-south-bukit-tinggi</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

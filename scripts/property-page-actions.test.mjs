@@ -10,6 +10,14 @@ import { requirementPropertyMessageLines } from "../src/data/requirementContract
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+test("listing agent is hidden initially and revealed only by the intent badge", () => {
+  const page = fs.readFileSync(path.join(projectRoot, "src/pages/PropertyPage.jsx"), "utf8");
+  assert.match(page, /\[agentNameVisible, setAgentNameVisible\] = useState\(false\)/);
+  assert.match(page, /setAgentNameVisible\(false\)/);
+  assert.match(page, /listing\.cmiAgentName && agentNameVisible \? <small id="detail-listing-agent"/);
+  assert.match(page, /aria-expanded=\{agentNameVisible\} aria-controls="detail-listing-agent" onClick=\{\(\) => setAgentNameVisible\(visible => !visible\)\}/);
+});
+
 test("Room enquiry UI skips storeys in the picker, next-step guard, review and messages", () => {
   const page = fs.readFileSync(path.join(projectRoot,"src/pages/RequirementPage.jsx"),"utf8");
   const picker = fs.readFileSync(path.join(projectRoot,"src/components/RequirementPropertyTypes.jsx"),"utf8");

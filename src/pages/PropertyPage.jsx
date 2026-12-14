@@ -48,6 +48,7 @@ export function PropertyPage() {
   const [selectedPhotos, setSelectedPhotos] = useState([]);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [agentPortraitOpen, setAgentPortraitOpen] = useState(false);
+  const [agentNameVisible, setAgentNameVisible] = useState(false);
   const [lightboxSlide, setLightboxSlide] = useState("");
   const swipeStart = useRef(null);
   const requestedIntent = searchParams.get("intent")?.toUpperCase();
@@ -79,6 +80,7 @@ export function PropertyPage() {
     setActiveGallery(gallery);
     setSelectedPhotos([]);
     setLightboxSlide("");
+    setAgentNameVisible(false);
   }, [slug, listing?.code, listing?.inventoryVersion, requestedMedia, hasLayouts, firstVideo]);
   useEffect(() => {
     if (!listing?.code) return;
@@ -164,10 +166,10 @@ export function PropertyPage() {
             {tSite(activeGallery === "layout" && photoSharingEnabled && galleryPhotos[activePhoto] ? <ShareSelectedPhotosButton key={`${listing.code}-layout-${activePhoto}-${galleryPhotos[activePhoto]}`} listing={listing} layoutIndex={activePhoto} /> : null)}
           </section>
           <section className="detail-title-block">
-            <div className="property-reference"><span className="property-code"><InventoryBadge listing={listing} />{tSite(listing.displayCode || listing.code)}</span><span className="detail-intent-badges">{(dualOffer ? offers : [{ intent: displayIntent }]).map(offer => <span key={offer.intent} className={`intent intent-${offer.intent.toLowerCase()}`}>{offer.intent}<small>{tSite(intentLabels[offer.intent])}</small></span>)}</span></div>
+            <div className="property-reference"><span className="property-code"><InventoryBadge listing={listing} />{tSite(listing.displayCode || listing.code)}</span><span className="detail-intent-badges">{(dualOffer ? offers : [{ intent: displayIntent }]).map(offer => listing.cmiAgentName ? <button key={offer.intent} type="button" className={`intent intent-${offer.intent.toLowerCase()} agent-name-toggle`} aria-expanded={agentNameVisible} aria-controls="detail-listing-agent" onClick={() => setAgentNameVisible(visible => !visible)}>{offer.intent}<small>{tSite(intentLabels[offer.intent])}</small></button> : <span key={offer.intent} className={`intent intent-${offer.intent.toLowerCase()}`}>{offer.intent}<small>{tSite(intentLabels[offer.intent])}</small></span>)}</span></div>
             <h1>{tSite(listing.title)}</h1><p className="property-location"><MapPin size={17} /> {tSite(listing.location)}</p>
             {dualOffer ? <><div className="detail-offer-grid" role="group" aria-label={tSite("Enquiry type")}>{offers.map(offer => <button key={offer.intent} type="button" className="detail-offer" aria-pressed={displayIntent === offer.intent} onClick={() => selectOffer(offer.intent)}><span>{tSite(offer.intent === "WTS" ? "For sale" : "For rent")}</span><strong>{tSite(formatPrice(offer.price, offer.intent))}</strong></button>)}</div><p className="detail-offer-help">{tSite("Select sale or rental for your enquiry.")}</p></> : <div className="detail-price-row"><strong className="detail-price">{tSite(formatPrice(displayPrice, displayIntent))}</strong></div>}
-            {listing.cmiAgentName ? <small className="detail-cmi-agent">{tSite("Agent: ")}{listing.cmiAgentName}</small> : null}
+            {listing.cmiAgentName && agentNameVisible ? <small id="detail-listing-agent" className="detail-cmi-agent">{tSite("Agent: ")}{listing.cmiAgentName}</small> : null}
           </section>
           {tSite(offers.some(offer => offer.intent === "WTL") ? <section className="detail-section tenant-eligibility-section" aria-labelledby="tenant-eligibility-heading"><span className="eyebrow">{tSite("For rent")}</span><h2 id="tenant-eligibility-heading">{tSite("Tenant eligibility")}</h2><p>{tSite(tenantEligibilityDescription(listing))}</p></section> : null)}
           <section className="detail-section"><h2>{tSite("Property overview")}</h2><p>{tSite(listing.description)}</p><div className="detail-facts">{tSite(detailItems.map(([Icon, label, value]) => <div key={label}><Icon size={19} /><span>{tSite(label)}</span><strong>{tSite(value)}</strong></div>))}</div></section>

@@ -150,6 +150,8 @@ export const INQUIRY_TRANSLATIONS = {
   "utilities deposit": ["deposit utiliti", "水电押金"],
   "Tenancy Agreement & legal fees": ["Perjanjian sewaan & fi guaman", "租赁合约与法律费用"],
   "Are you agreeable?": ["Adakah anda bersetuju?", "您同意吗？"],
+  "Yes, I agree to the deposits and fees.": ["Ya, saya bersetuju dengan deposit dan fi tersebut.", "是，我同意上述押金及费用。"],
+  "Please agree to the deposits and fees before continuing.": ["Sila bersetuju dengan deposit dan fi sebelum meneruskan.", "请先同意上述押金及费用，然后继续。"],
   "Need to Discuss": ["Perlu Berbincang", "需要商讨"],
   "Tenant Profile": ["Profil Penyewa", "租客资料"],
   "Buyer Profile": ["Profil Pembeli", "买家资料"],

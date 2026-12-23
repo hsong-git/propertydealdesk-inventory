@@ -10,6 +10,14 @@ import { requirementPropertyMessageLines } from "../src/data/requirementContract
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+test("deposits step requires an explicit agreement checkbox, not Yes No tiles", () => {
+  const page = fs.readFileSync(path.join(projectRoot, "src/pages/RequirementPage.jsx"), "utf8");
+  assert.match(page, /type="checkbox" required checked=\{form\.requirements\.depositAgreement === "Yes"\}/);
+  assert.match(page, /event\.target\.checked \? "Yes" : ""/);
+  assert.match(page, /step === 4 && form\.intent === "rent" && form\.requirements\.depositAgreement !== "Yes"/);
+  assert.doesNotMatch(page, /<ChoiceTiles label="Are you agreeable\?"/);
+});
+
 test("listing agent is hidden initially and revealed only by the intent badge", () => {
   const page = fs.readFileSync(path.join(projectRoot, "src/pages/PropertyPage.jsx"), "utf8");
   assert.match(page, /\[agentNameVisible, setAgentNameVisible\] = useState\(false\)/);

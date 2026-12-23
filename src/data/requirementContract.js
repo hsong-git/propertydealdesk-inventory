@@ -2,7 +2,7 @@ export const RACE_OPTIONS = ["Malay", "Chinese", "Indian", "Others"];
 export const FURNISHING_OPTIONS = ["Basic", "Partial", "Full", "No Preference"];
 export const TENANCY_OPTIONS = ["Individual", "Company"];
 export const PROPERTY_USAGE_OPTIONS = ["Residential", "Commercial"];
-export const DEPOSIT_OPTIONS = ["Yes", "No"];
+export const DEPOSIT_OPTIONS = ["Yes"];
 export const PURPOSE_OPTIONS = ["Own Stay", "Investment", "Both", "Others"];
 export const LOAN_OPTIONS = ["Loan Required", "Cash Purchase", "Not Sure"];
 export const INQUIRY_PROPERTY_TYPE_OPTIONS = ["Condominium/Apartment", "Room", "Terrace House", "Office Lot", "Semi-Detached House", "Shoplot", "Bungalow"];
@@ -241,7 +241,7 @@ export function validateRequirementPayload(raw) {
     if (!FURNISHING.has(value.requirements.furnishing)) errors["requirements.furnishing"] = "Choose a furnishing preference.";
     if (!TENANCIES.has(value.requirements.tenancy)) errors["requirements.tenancy"] = "Choose a tenancy type.";
     required("requirements.tenancyPeriod", value.requirements.tenancyPeriod);
-    if (!DEPOSITS.has(value.requirements.depositAgreement)) errors["requirements.depositAgreement"] = "Choose an answer.";
+    if (!DEPOSITS.has(value.requirements.depositAgreement)) errors["requirements.depositAgreement"] = "Please agree to the deposits and fees before continuing.";
   }
   if (value.intent === "buy") {
     required("requirements.purchaseTimeline", value.requirements.purchaseTimeline);

@@ -70,12 +70,12 @@ test("count label changes only for the three specified property types", () => {
   }
 });
 
-test("deposit agreement accepts Yes or No only and preserves the selected answer", () => {
+test("deposit agreement requires explicit Yes before a rental enquiry can proceed", () => {
   for (const answer of ["Yes", "No", "Need to Discuss", ""]) {
     const payload = validBase("rent");
     Object.assign(payload.requirements, { moveInDate: "2026-09-01", peopleStaying: 1, pet: "No", furnishing: "Basic", tenancy: "Individual", tenancyPeriod: "1 year", depositAgreement: answer });
     const result = validateRequirementPayload(payload);
-    assert.equal(result.valid, ["Yes", "No"].includes(answer));
+    assert.equal(result.valid, answer === "Yes");
     if (result.valid) assert.equal(result.value.requirements.depositAgreement, answer);
     else assert.ok(result.errors["requirements.depositAgreement"]);
   }

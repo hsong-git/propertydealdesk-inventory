@@ -87,6 +87,8 @@ export const INQUIRY_TRANSLATIONS = {
   "Your home search:": ["Carian kediaman anda:", "您的居住需求："],
   "Choose rooms": ["Pilih bilangan bilik", "请选择房间数量"],
   "Number of People Staying": ["Bilangan Penghuni", "居住人数"],
+  "Number of Working Adults": ["Bilangan Dewasa Bekerja", "就业成年人数"],
+  "Enter a whole number from 0 to the number of people staying.": ["Masukkan nombor bulat dari 0 hingga bilangan penghuni.", "请输入0至居住人数之间的整数。"],
   "Relationship": ["Hubungan", "关系"],
   "Relationship details": ["Butiran hubungan", "关系详情"],
   "Please describe the relationship": ["Sila nyatakan hubungan", "请注明关系详情"],

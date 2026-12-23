@@ -2,6 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { inquiryPostingText } from "./requirementPosting.js";
 
+test("posting preserves Yes and No deposit agreement answers", () => {
+  for (const depositAgreement of ["Yes", "No"]) {
+    const text = inquiryPostingText({ intent: "rent", requirements: { depositAgreement } });
+    assert.ok(text.includes(`*Deposits and Fees:* ${depositAgreement}`));
+  }
+});
+
+test("posting includes working adults including zero without inventing legacy values", () => {
+  for (const workingAdults of [0, 2]) assert.ok(inquiryPostingText({ intent: "rent", requirements: { workingAdults } }).includes(`*Working Adults:* ${workingAdults}`));
+  assert.doesNotMatch(inquiryPostingText({ intent: "rent", requirements: {} }), /Working Adults/);
+});
+
 test("posting includes pet type and quantity only when pets are selected", () => {
   const submission = { intent: "rent", requirements: { pet: "Yes", petType: "Cats", petQuantity: 2 } };
   assert.match(inquiryPostingText(submission), /\*Pet:\* Yes\n\*Pet type:\* Cats\n\*Pet quantity:\* 2/);

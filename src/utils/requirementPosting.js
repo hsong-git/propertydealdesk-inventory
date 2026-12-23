@@ -50,6 +50,7 @@ export function inquiryPostingText(submission) {
   if (clean(submission?.intent).toLowerCase() === "rent") {
     lines.push(
       detailLine("People Staying", requirements.peopleStaying),
+      ...(requirements.workingAdults != null ? [detailLine("Working Adults", requirements.workingAdults)] : []),
       detailLine("Relationship", formatRequirementRelationship(requirements)),
       detailLine("Pet", requirements.pet),
       ...(requirements.pet === "Yes" ? [detailLine("Pet type", requirements.petType), detailLine("Pet quantity", requirements.petQuantity)] : []),

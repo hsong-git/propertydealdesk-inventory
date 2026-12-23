@@ -70,6 +70,28 @@ test("count label changes only for the three specified property types", () => {
   }
 });
 
+test("deposit agreement accepts Yes or No only and preserves the selected answer", () => {
+  for (const answer of ["Yes", "No", "Need to Discuss", ""]) {
+    const payload = validBase("rent");
+    Object.assign(payload.requirements, { moveInDate: "2026-09-01", peopleStaying: 1, pet: "No", furnishing: "Basic", tenancy: "Individual", tenancyPeriod: "1 year", depositAgreement: answer });
+    const result = validateRequirementPayload(payload);
+    assert.equal(result.valid, ["Yes", "No"].includes(answer));
+    if (result.valid) assert.equal(result.value.requirements.depositAgreement, answer);
+    else assert.ok(result.errors["requirements.depositAgreement"]);
+  }
+});
+
+test("working adult count accepts zero and cannot exceed the people staying", () => {
+  for (const [workingAdults, valid] of [[0,true], [1,true], [2,true], [3,false], [-1,false], [1.5,false], ["invalid",false], [undefined,true]]) {
+    const payload = validBase("rent");
+    Object.assign(payload.requirements, { moveInDate: "2026-09-01", peopleStaying: 2, workingAdults, pet: "No", furnishing: "Basic", tenancy: "Individual", tenancyPeriod: "1 year", depositAgreement: "Yes" });
+    const result = validateRequirementPayload(payload);
+    assert.equal(result.valid, valid, `workingAdults=${workingAdults}`);
+    if (valid) assert.equal(result.value.requirements.workingAdults, workingAdults ?? null);
+    else assert.ok(result.errors["requirements.workingAdults"]);
+  }
+});
+
 test("validates the exact required Rent fields", () => {
   const payload = validBase("rent");
   Object.assign(payload.requirements, { moveInDate: "2026-09-01", peopleStaying: "4", pet: "No", furnishing: "Partial", tenancy: "Individual", tenancyPeriod: "2 years", depositAgreement: "Yes" });

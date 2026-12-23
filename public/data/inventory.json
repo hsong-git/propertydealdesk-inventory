@@ -1,9 +1,9 @@
 {
   "schema": "propertydealdesk-public-inventory",
   "schema_version": "1.3",
-  "inventoryVersion": "2026.12.23.3",
-  "generated_at": "2026-12-23T09:13:45Z",
-  "publishedAt": "2026-12-23T09:13:45Z",
+  "inventoryVersion": "2026.12.23.4",
+  "generated_at": "2026-12-23T09:31:28Z",
+  "publishedAt": "2026-12-23T09:31:28Z",
   "isMockData": false,
   "notice": "Generated from SMI explicitly approved for public catalogue publication.",
   "listings": [
